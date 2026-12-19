@@ -183,6 +183,9 @@ cd android
 - 换 token 的 `code` 只在回跳里用一次；会话 Token 存 **expo-secure-store**（Android Keystore），不是明文 AsyncStorage。
 - 没有昵称密码登录、没有用户手动输入后端地址、没有 Supabase 直连——那些是更早版本的遗留，已移除。
 - 评论/登录接口的 CORS 与重定向白名单由 Web 后端负责，本仓库只调用，不含任何密钥。
+  `com.rongon.blog.rn://auth` 已加入 `Program2026` 白名单并已上线：2026-12-20 01:47 无凭据实测
+  `GET /api/auth/github/login?redirect_uri=com.rongon.blog.rn%3A%2F%2Fauth` 返回 **302** 到 GitHub authorize，
+  state Cookie 的 `target` 是 RN scheme；Flutter 原 scheme 仍 302，非法 scheme 仍 400。
 
 ## 本次与 Flutter 端的对应关系
 

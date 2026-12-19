@@ -114,6 +114,7 @@ uses-permission: name='com.rongon.blog.rn.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSI
 
 - `GET https://www.nognor.com/api/comments?post=first-screen-30mb-to-1mb`（无 Authorization）→ **200**，`{ comments: [...] }`，其中 1 条 `Rongon` 的 `123`；`dark-mode-is-not-inverting` 当时返回空数组。说明评论列表公开可读；「评论需要先登录」只是未登录 UI 提示，不是列表 401。
 - `GET /api/auth/me` 不带 token → 401（客户端把明确 401 视为会话过期）。
+- `GET /api/auth/github/login?redirect_uri=com.rongon.blog.rn%3A%2F%2Fauth`（无 Cookie，2026-12-20 01:47）→ **302** 到 `https://github.com/login/oauth/authorize?...`，`Set-Cookie: p2026_oauth_state=...` 里的 `target` 解码后是 `com.rongon.blog.rn://auth`；同时 Flutter 的 `nognorapp://auth` 仍 302，非法 `evil://auth` 仍是 **400**。说明线上白名单已经包含 RN，且没有破坏 Flutter。
 - 生产 AI：Web 预览发 1 次、模拟器原生发 3 次，均收到真实流式文本（中文、emoji、JS 代码块都正常渲染）；未触发/未验证限流或错误场景。
 - 文章内容包：9 篇（技术 8 / 旅行 1）、15 个标签、41 张图片（5.3 MB）；首页与文章标题取当前 `content.json`（例如最新是 2026-10-19《首屏 29 MB → 1.3 MB》，不是 Flutter 旧截图里的旧文章）。
 
