@@ -87,7 +87,7 @@ uses-permission: name='com.rongon.blog.rn.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSI
 
 ## 4. Android 模拟器冒烟（AVD `blogdemo`，Android 17 / API 37，x86_64，1080×2400，density 420）
 
-- 环境：`D:\AndroidVirtualDevice\emulator\emulator.exe -avd blogdemo -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -memory 2048 -cores 2`；`ANDROID_AVD_HOME`、`ANDROID_USER_HOME`、`ANDROID_EMULATOR_HOME`、`ANDROID_PREFS_ROOT` 均指到 D 盘（C 盘不做写入）。软件模拟冷启动时系统 UI 曾弹一次 `System UI isn't responding`，点 Wait 后消失；应用本身没有崩溃。重启后该弹窗不再出现。
+- 环境：`D:\AndroidVirtualDevice\emulator\emulator.exe -avd blogdemo -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -memory 2048 -cores 2`；`ANDROID_AVD_HOME`、`ANDROID_USER_HOME`、`ANDROID_EMULATOR_HOME`、`ANDROID_PREFS_ROOT` 均指到 D 盘，AVD 数据与锁文件在 D 盘。**须说明的一点**：模拟器进程自身仍在系统 `TEMP` 下创建了运行时临时文件（本次启动日志显示 `C:\Users\13035\AppData\Local\Temp\avd\running\...`），这部分不受上述环境变量控制；我没有手动读写、更未清理任何 C 盘文件。下次起模拟器应把 `TEMP`/`TMP` 也指向 D 盘，才能完全避免。软件模拟冷启动时系统 UI 曾弹一次 `System UI isn't responding`，点 Wait 后消失；应用本身没有崩溃。重启后该弹窗不再出现。
 - 安装：`adb install -r release/blog-rn-1.0.0.apk` → `Success`；`am start -n com.rongon.blog.rn/.MainActivity` 正常启动。
 
 | 验证项 | 结果 | 关键截图 / 证据 |
