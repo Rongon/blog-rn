@@ -1,56 +1,221 @@
-# Welcome to your Expo app 👋
+# 博客RN · Rongon's blog（React Native 版）
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+用 **Expo SDK 58 + React Native 0.88 + TypeScript** 写的个人技术博客。这是站点的 **React Native 端**：
+内容与 Web 端同源，视觉与交互和已验收的 Flutter 端对齐（**冲突时以 Flutter 为准**），只是换了技术栈。
 
-## Get started
+- 线上接口：`https://www.nognor.com/api`（EdgeOne Functions + PostgreSQL）
+- Web 端源码：`../Program2026`　Flutter 端源码：`../flutter`
+- 仓库：<https://github.com/Rongon/blog-rn>（Public）
 
-1. Install dependencies
+| 首页（深色） | 文章列表 | 我的（浅色） |
+| --- | --- | --- |
+| ![首页](docs/preview-home.png) | ![文章](docs/preview-articles.png) | ![我的](docs/preview-mine-light.png) |
 
-   ```bash
-   npm install
-   ```
+## 功能
 
-2. Start the app
+- **五个 Tab**：首页 / 文章 / 项目 / 关于 / 我的，对应 Web 端主导航；版式照 Flutter 手机端。
+- **首页**：大标语 → 海岸题图 → 「最近写的」8 篇 → 「做过的项目」→ 「风景图片」九宫格；右下角悬浮 AI 按钮。
+- **文章**：本地搜索（标题、摘要、标签、正文，大小写不敏感）、分类（全部 / 技术 / 旅行）、标签、清除全部筛选、
+  每页 8 篇的分页（9 篇 → 2 页）；无结果时提示并可一键清除全部筛选。
+- **文章详情**：封面、分类/日期/阅读分钟、标题、摘要、标签、正文、AI 助手按钮；正文照 Flutter 的纯段落版式。
+- **评论**：和 Web / Flutter 共用同一套 GitHub 登录评论；评论列表公开可读（实测未登录也能看到已有评论）；
+  未登录时评论区提示「评论需要先登录」并提供登录入口；登录后可发评论、删自己的评论（乐观更新、失败回滚、删除前确认）；
+  列表加载失败可重试；相对时间。
+- **AI 助手**：全屏对话页，流式输出（SSE）→ Markdown 渲染（代码高亮 + 复制代码）、停止/发送、清空、错误行；
+  会话在内存里，退出再进来还在，App 重启清空。
+- **我的**：GitHub 登录/退出（系统浏览器 OAuth + 深链回跳）、三态深浅色（跟随系统 → 浅色 → 深色，持久化）、
+  当前 API 地址、站点说明；AI 按钮。
+- **离线可读**：文章、封面、题图、九宫格全部随 App 打包；只有登录、评论、AI 需要网络。
+- **图标**：本项目自己画的 React Native 原子图标（纸色底 + 墨蓝），**不是 Flutter 默认图标**。
 
-   ```bash
-   npx expo start
-   ```
+> 本轮范围：**只做 Android**。iOS 目录不提交、不构建，也不在本轮验证。
 
-In the output, you'll find options to open the app in a
+## 技术栈
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| 层 | 选型 | 版本 |
+| --- | --- | --- |
+| 框架 | Expo SDK / React Native | `expo ~58.1.2` / `react-native 0.88.2` |
+| UI 运行时 | React / React DOM / react-native-web | `19.3.0` / `~0.21.4` |
+| 路由 | Expo Router（`src/app` 文件路由） | `~58.0.35` |
+| 状态 | Zustand | `^5.1.0` |
+| 本地存储 | AsyncStorage（主题偏好）、SecureStore（会话 Token） | 随 SDK 锁定 |
+| 网络与登录 | fetch 流式读取、expo-web-browser、expo-linking、expo-clipboard | 随 SDK 锁定 |
+| Markdown | `@ronradtke/react-native-markdown-display` | `^9.0.3` |
+| 构建 | pnpm + Expo CLI + Gradle 9.4.1 + AGP（Expo 模板） | Node 24 / JDK 见验证文档 |
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+版本是 `pnpm-lock.yaml` 锁定的实际解析值（2026-12-19 验证）。界面图标只用 `@expo/vector-icons` 的 Ionicons
+（Expo 自带），没有额外引入其他图标包。
 
-## Get a fresh project
+## 页面与目录
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+  app/
+    _layout.tsx           根布局：加载 STSong 字体、主题 hydrate、挂深链登录监听、Stack
+    (tabs)/_layout.tsx    底部 5 Tab（JS Tabs，Web 预览与真机一致）
+    (tabs)/index.tsx      首页
+    (tabs)/articles.tsx   文章列表（搜索/筛选/分页）
+    (tabs)/projects.tsx   项目列表
+    (tabs)/about.tsx      关于
+    (tabs)/mine.tsx       我的（登录入口、主题、服务端地址、AI）
+    post/[slug].tsx       文章详情 + 评论区
+    project/[slug].tsx    项目详情
+    ai.tsx                AI 助手全屏页
+    auth.tsx              登录回跳中转页（com.rongon.blog.rn://auth）
+  components/
+    ui.tsx                Page（安全区 + 860 宽度上限）/ AppBar / Rule / SectionHeader / AppButton / Avatar
+    cover.tsx             expo-image 封面（自动按 cover/contain 取档位）
+    post-card.tsx         文章卡片（左文右图，和 Flutter 同构）
+    comment-section.tsx   登录态评论：加载/空/重试/评论列表/输入框/删除确认
+    markdown.tsx          AI 回答的 Markdown 渲染 + 自定义代码块（复制按钮走 expo-clipboard）
+    ai-assistant-button.tsx 悬浮 AI 按钮
+  data/
+    content.json          构建产物：9 篇文章 + 分类/标签计数 + 纯段落正文 + 块数组
+    content.ts            查询/筛选/分页/搜索/时间格式化（纯函数，可单测）
+    site.ts               站点文案、首页题图/九宫格、项目数据
+    images.ts             构建产物：路径 → 静态 require 的图片映射
+  lib/
+    api.ts                API_BASE、AppException（文案 + 是否可重试）、displayNameOf
+    auth.ts               GitHub 登录、深链换 token、/api/auth/me、退出、启动恢复
+    comments.ts           /api/comments 客户端
+    ai.ts                 AI 对话 zustand store（SSE 流式、停止、清空、重试）
+    sse.ts                SSE 解析器 + 行切分 + 流式 UTF-8 解码（纯函数，可单测）
+    format.ts             相对时间
+  theme/
+    tokens.ts             浅/深两套配色、字号/行高/字重（与 Flutter theme.dart 对齐）+ withAlpha
+    theme.ts              三态主题 store（AsyncStorage 键 `ui.theme_mode`）
+scripts/
+  build-content.mjs       Markdown → JSON；选图片档位；生成 images.ts
+  serve-preview.mjs       本地预览静态包（SPA 回落，端口 4174）
+  make-icons.py           生成 React Native 原子图标（图标重画时用，需 Pillow）
+tests/                    纯逻辑单测（tsx + node:test）
+docs/                     预览截图与验证记录
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## 快速开始
 
-### Other setup steps
+```bash
+pnpm install
+pnpm test                # 12 个纯逻辑单测
+pnpm exec tsc --noEmit   # 类型检查
+pnpm exec expo lint      # Lint
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Web 预览（手机小窗）
 
-## Learn more
+```bash
+pnpm exec expo export --platform web --output-dir dist
+node scripts/serve-preview.mjs        # http://127.0.0.1:4174
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+用 Chrome 打开 `http://127.0.0.1:4174`，窗口调到 430×932（或 DevTools 设备模式）即可看手机版式。
+预览是单页导出（`web.output: "single"`），直接访问 `/articles` 这类子路由需要上面的回落服务器。
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+> Web 预览只用于看界面和交互；**GitHub 登录只在 Android App 里走**。在浏览器里点登录会提示「登录只支持 App。」，
+> 评论区的登录入口也做同样拦截（`lib/auth.ts` 的 `beginGithubLogin` 在 `Platform.OS === 'web'` 时直接返回）。
 
-## Join the community
+### 重新生成内容包
 
-Join our community of developers creating universal apps.
+```bash
+pnpm content
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+脚本从同级仓库读取：`../Program2026/content/posts/*.md`、`../Program2026/public/images/` 和
+`../flutter/app/assets/img`（Flutter 同款封面、题图与九宫格）。产物（`src/data/content.json`、
+`src/data/images.ts`、`assets/content/images/`）已随仓库提交，**运行 App 不需要这两个同级目录**；只有改文章后才需要重跑。
+
+- 封面按 Flutter 的 `COVER_BY_SLUG` 映射复制到 `assets/content/images/flutter/`；正文图取 `-1200` 档。
+- 每篇的 `paragraphs` 是从 Markdown 派生的纯段落（和 Flutter 详情页一致），`blocks` 保留结构化内容备用。
+- 当前产物：9 篇文章 / 15 个标签 / 41 张图片（5.3 MB）。
+
+### Android 构建
+
+```bash
+pnpm exec expo prebuild --platform android --no-install   # 生成 android/（CNG 产物，.gitignore 已忽略）
+cd android
+.\gradlew.bat assembleRelease --console=plain            # 需要 JBR 25 运行 Gradle + JDK 17 toolchain（见下）与 Android SDK
+```
+
+本机这次实际构建用的环境（`D:\Gradle\gradle-home-rn` 等）与验证记录写在 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+产物在 `android/app/build/outputs/apk/release/app-release.apk`。
+
+要点：
+
+- `android/`、`ios/` 是 **Expo Continuous Native Generation 生成物，不要手改**；要改原生行为就改 `app.json` 再 prebuild。
+- 本机 JDK 17（`D:\JAVA\JDK\jdk-17`）的 `java.exe` 写盘权限异常（写任何文件都 AccessDenied），
+  Gradle 本身用 Android Studio 自带的 JBR（Java 25）启动：`JAVA_HOME=D:\AndroidStudio\jbr`。
+- Android 编译还需要 JDK 17 toolchain。Gradle 自动下载（Foojay → GitHub）卡在 0 字节，这次改从
+  TUNA 的 Adoptium 镜像下载同一份 Temurin `17.0.21.1+2`（官方 `.sha256.txt` 校验通过），
+  解压到 `D:\Gradle\jdks\jdk-17.0.21.1+2`，构建时加
+  `-Dorg.gradle.java.installations.paths=D:\Gradle\jdks\jdk-17.0.21.1+2 -Dorg.gradle.java.installations.auto-download=false`。
+  完整环境变量见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+- Gradle 发行包直连很慢，本地用了华为云镜像下载的**官方同校验和** `gradle-9.4.1-bin.zip`（SHA-256 校验通过）。
+- **Android 编译要用 CMake 3.31.6**：AGP 默认的 CMake 3.22.1 自带 Ninja 1.10.2，在 Windows 上遇到
+  `node_modules/.pnpm/...` 超过 260 字符的路径会卡在 `manifest 'build.ninja' still dirty / Re-running CMake`
+  循环（本次在 `react-native-screens`、`react-native-worklets` 上实际撞到）。按 Expo 官方修复（expo/expo#47377）
+  在 `app.json` 的 `expo-build-properties` 里固定 `android.cmakeVersion: "3.31.6"`，prebuild 后
+  `android/gradle.properties` 生成 `android.cmakeVersion=3.31.6`，Gradle 日志会打印
+  `[ExpoRootProject] Overriding CMake version: 3.31.6`。本机已用 sdkmanager 安装 `cmake;3.31.6`。
+- **权限收敛**：Expo 库默认会合并进 `SYSTEM_ALERT_WINDOW`、`VIBRATE`、`ACCESS_NETWORK_STATE`、读写外部存储、
+  `USE_BIOMETRIC`/`USE_FINGERPRINT` 等 App 不需要的权限。`app.json` 里 `android.permissions: []` +
+  `android.blockedPermissions` 逐项 `tools:node="remove"`，prebuild 后核对合并清单；最终 APK 只有
+  `INTERNET` 与 RN/Expo 自动生成的 `com.rongon.blog.rn.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`（与 Flutter APK 对齐）。
+- **AI 页键盘**：Android edge-to-edge 下 RN 0.88 的 `KeyboardAvoidingView` 计算高度时漏了底部导航栏 inset，
+  键盘弹出会遮住输入框；`src/app/ai.tsx` 用 `behavior="padding"`（非 Web）并把 `insets.bottom` 作为
+  `keyboardVerticalOffset` 补上，模拟器实测输入框下沿 1517px < 键盘顶 1520px，完整可见。
+- Release 目前用模板默认的 debug 签名（`signingConfigs.debug`，storePassword 为公开的 `android`），
+  **只适合自己装手机验收 / 面试演示，不能上架**。要上架需另建正式 keystore 并改签名配置。
+
+## 后端接口约定（与 Web / Flutter 共用）
+
+| 用途 | 方法与路径 | 说明 |
+| --- | --- | --- |
+| GitHub 登录页 | `GET /api/auth/github/login?redirect_uri=<scheme>` | `redirect_uri` 必须是白名单里的 `com.rongon.blog.rn://auth` |
+| 换会话 | `POST /api/auth/token` | `{ code }` → `{ token, user }` |
+| 当前用户 | `GET /api/auth/me` | `Authorization: Bearer <token>`，启动时校验恢复 |
+| 退出（仅本地） | — | 清 SecureStore 与内存里的会话，不发请求（与 Flutter 端一致） |
+| 评论列表 | `GET /api/comments?post=<slug>` | 公开可读，返回 `{ comments: [...] }`；未登录时 UI 仍显示列表并提示「评论需要先登录。」 |
+| 发评论 | `POST /api/comments` | `Authorization: Bearer`，`{ postSlug, body, clientId }` → `{ comment }`，`clientId` 用于去重幂等 |
+| 删评论 | `DELETE /api/comments/:id` | 仅作者本人，成功返回 204 |
+| AI 对话 | `POST /api/ai/chat` | `{ messages: [{ role, content }] }` → `text/event-stream` |
+
+- `API_BASE` 在 `src/lib/api.ts`，默认 `https://www.nognor.com`；可用构建期环境变量 `EXPO_PUBLIC_API_BASE` 覆盖。
+- 换 token 的 `code` 只在回跳里用一次；会话 Token 存 **expo-secure-store**（Android Keystore），不是明文 AsyncStorage。
+- 没有昵称密码登录、没有用户手动输入后端地址、没有 Supabase 直连——那些是更早版本的遗留，已移除。
+- 评论/登录接口的 CORS 与重定向白名单由 Web 后端负责，本仓库只调用，不含任何密钥。
+
+## 本次与 Flutter 端的对应关系
+
+| Flutter 端做法 | React Native 端做法 |
+| --- | --- |
+| `theme.dart` 的浅/深色 ColorScheme、M3 字号行高 | `theme/tokens.ts` 的两套 tokens + `theme/theme.ts` 三态 store（`ui.theme_mode` 键同名语义） |
+| STSong 字体随 assets 打包 | 同一份 `assets/fonts/STSong.ttf`，`expo-font` `useFonts` 加载；失败不阻塞 |
+| `UiShell` 吸顶 AppBar、底部 NavigationBar | `components/ui.tsx` 的 `AppBar` / `Page`，`(tabs)/_layout.tsx` 的 Tabs |
+| `build_posts.py` 选封面/纯段落/图片映射 | `scripts/build-content.mjs` 做同样的事（封面映射到 Flutter 同款图） |
+| `url_launcher` 系统浏览器 + `app_links` 回跳 | `expo-web-browser.openAuthSessionAsync` + `expo-linking` 事件 + `auth.tsx` 中转页 |
+| `flutter_secure_storage` 存会话 | `expo-secure-store` |
+| `dio` + SSE 解析 | `expo/fetch` 流式读取 + 自写 `SseParser` / `Utf8StreamDecoder`（均带单测） |
+| `gpt_markdown` 渲染 AI 回答 | `@ronradtke/react-native-markdown-display` + 自定义代码块（与 Flutter 同样式，复制代码） |
+| SharedPreferences 主题偏好 | AsyncStorage（键名、三态循环顺序同 Flutter） |
+| Flutter 默认启动图标（遗留） | **换成 RN 原子图标**（`scripts/make-icons.py` 生成，纸色 + 墨蓝） |
+
+## 测试与验证
+
+- 单测：`pnpm test` → 12 项通过（内容包/分页/搜索筛选、SSE 解析、流式 UTF-8、相对时间、异常文案）。
+- Web 预览走查：首页 / 文章 / 搜索筛选 / 分页 / 详情 / 评论登录提示 / 项目 / 关于 / 我的 / 深浅色 / AI 真实流式回答，
+  截图在 `docs/`，清单与日期见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+- Android release 构建、APK 字节/签名/权限与模拟器冒烟结果同样记录在 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+
+## 已知限制
+
+- iOS 未构建、未验证（本轮范围只做 Android）。
+- APK 为 debug 证书签名的 release，不可上架；正式发布需要另外生成并妥善保管 release keystore。
+- 模拟器里 Chrome 是首次启动的欢迎页，没能走到 GitHub 授权页：**真机上的 GitHub 登录 → 发评论 → 删评论 → 退出**
+  这一整条链路尚未端到端验证，留给真机验收（代码路径、深链回跳中转页与未登录提示已实测，见验证文档）。
+- AI 会话只存在内存里，App 重启即清空；这是照 Flutter 端的有意行为。
+- 登录、评论、AI 依赖线上网络；文章与图片离线可读。
+- 内容源是工作室里的同级仓库，`pnpm content` 的路径按本机目录结构写死；别的机器只跑 App 不需要它。
+
+## License
+
+[MIT](LICENSE)
