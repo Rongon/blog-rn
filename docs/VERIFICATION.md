@@ -8,7 +8,7 @@
 
 | 命令 | 结果 |
 | --- | --- |
-| `pnpm test` | **16 / 16 通过**，0 fail（1283 ms） |
+| `pnpm test` | **16 / 16 通过**，0 fail（约 0.9–1.3 s，两次复跑） |
 | `pnpm exec tsc --noEmit` | **exit 0** |
 | `pnpm exec expo lint` | **exit 0** |
 | `pnpm exec expo export --platform web --output-dir dist` | **exit 0**，`dist/` 已更新到最终代码 |
