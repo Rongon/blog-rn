@@ -10,10 +10,12 @@
  */
 
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises'
-import { existsSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { imageSize } from 'image-size'
 import { marked } from 'marked'
+import { createHighlighter } from 'shiki'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -23,6 +25,52 @@ const PUBLIC_DIR = path.join(WEB, 'public')
 const FLUTTER_ASSETS = path.resolve(ROOT, '../flutter/app/assets')
 const OUT_JSON = path.join(ROOT, 'src/data/content.json')
 const OUT_ASSETS = path.join(ROOT, 'assets/content')
+
+/**
+ * 正文代码块要和 Web 一样用 Shiki（github-light / github-dark）。
+ * 高亮放在构建期做：App 只拿每行每 token 的浅/深两色，不用把 Shiki/WASM 打进安装包。
+ * 语言列表照搬 Web 端 Shiki 配置；不认识的代码块按纯文本着色。
+ */
+const SHIKI_LANGS = [
+  'text',
+  'ts',
+  'js',
+  'vue',
+  'html',
+  'css',
+  'scss',
+  'json',
+  'bash',
+  'shell',
+  'md',
+  'yaml',
+  'nginx',
+  'diff',
+]
+const highlighter = await createHighlighter({
+  themes: ['github-light', 'github-dark'],
+  langs: SHIKI_LANGS,
+})
+
+/** Shiki 一行行 token → 紧凑的 { v: 文本, l: 浅色, d: 深色 }，省掉 htmlStyle 长键。 */
+function highlightTokens(code, lang) {
+  const requested = (lang || '').trim().toLowerCase().split(/\s+/)[0] || 'text'
+  const loaded = highlighter.getLoadedLanguages()
+  const language = loaded.includes(requested) ? requested : 'text'
+  const result = highlighter.codeToTokens(code, {
+    lang: language,
+    themes: { light: 'github-light', dark: 'github-dark' },
+    defaultColor: 'light',
+  })
+  return result.tokens.map((line) =>
+    line.map((token) => {
+      const style = token.htmlStyle ?? {}
+      const light = typeof style.color === 'string' ? style.color : ''
+      const dark = typeof style['--shiki-dark'] === 'string' ? style['--shiki-dark'] : light
+      return { v: token.content, l: light, d: dark }
+    }),
+  )
+}
 
 /** 图片档位：不同用途取不同宽度，避免把 1600px 的原图塞进手机 */
 const SUFFIX = { cover: '-800', body: '-1200', thumb: '-400' }
@@ -108,7 +156,20 @@ function blocks(tokens = []) {
         break
       }
       case 'code':
-        out.push({ type: 'code', lang: t.lang || '', text: t.text })
+        out.push({
+          type: 'code',
+          lang: t.lang || '',
+          text: t.text,
+          tokens: highlightTokens(t.text, t.lang),
+        })
+        break
+      case 'table':
+        out.push({
+          type: 'table',
+          align: (t.align ?? []).map((a) => a ?? null),
+          header: (t.header ?? []).map((cell) => inlines(cell.tokens)),
+          rows: (t.rows ?? []).map((row) => row.map((cell) => inlines(cell.tokens))),
+        })
         break
       // 旧版 marked 在列表项里给的是块级 text 令牌，递归下来会漏掉——这里补成普通段落
       case 'text': {
@@ -219,6 +280,20 @@ function materialize(src, kind) {
   return key
 }
 
+/** 正文图片的原始宽高：给 RN 的 aspectRatio 用，Web 的 `height:auto` 就是靠这两个数。 */
+function imageDimensions(key) {
+  const file = usedImages.get(key)
+  if (!file) return null
+  try {
+    const buf = readFileSync(file)
+    const bytes = new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength)
+    const { width, height } = imageSize(bytes)
+    return width && height ? { width, height } : null
+  } catch {
+    return null
+  }
+}
+
 async function main() {
   const files = readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md'))
   const posts = []
@@ -231,7 +306,14 @@ async function main() {
     // 正文图片也要进包
     const walk = (bs) => {
       for (const b of bs) {
-        if (b.type === 'img') b.src = materialize(b.src, 'body')
+        if (b.type === 'img') {
+          b.src = materialize(b.src, 'body')
+          const dims = imageDimensions(b.src)
+          if (dims) {
+            b.width = dims.width
+            b.height = dims.height
+          }
+        }
         if (b.type === 'p') b.inlines = b.inlines.filter((i) => {
           if (i.t !== 'image') return true
           i.src = materialize(i.src, 'body')

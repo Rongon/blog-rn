@@ -105,3 +105,69 @@ test('筛选状态、日期格式与素材映射', () => {
   assert.equal(assetFor(null), undefined);
   assert.equal(assetFor('images/tech/lcp-preload-ab.webp'), assetFor('tech/lcp-preload-ab.webp'));
 });
+
+test('正文 AST：表格、图片尺寸、代码块都来自构建期，与 Web Markdown 同源', () => {
+  const allBlocks = posts.flatMap((post) => post.blocks);
+
+  const tables = allBlocks.filter(
+    (block): block is Extract<(typeof allBlocks)[number], { type: 'table' }> =>
+      block.type === 'table',
+  );
+  assert.equal(tables.length, 10);
+  assert.deepEqual(
+    tables.map((table) => [table.header.length, table.rows.length]),
+    [
+      [3, 4],
+      [3, 4],
+      [3, 2],
+      [3, 2],
+      [2, 2],
+      [3, 8],
+      [3, 5],
+      [3, 3],
+      [3, 3],
+      [3, 5],
+    ],
+  );
+  for (const table of tables) {
+    assert.ok(table.header.length > 0);
+    assert.ok(table.rows.length > 0);
+    for (const row of table.rows) {
+      assert.equal(row.length, table.header.length);
+    }
+  }
+
+  const images = allBlocks.filter(
+    (block): block is Extract<(typeof allBlocks)[number], { type: 'img' }> =>
+      block.type === 'img',
+  );
+  assert.equal(images.length, 23);
+  for (const image of images) {
+    assert.ok((image.width ?? 0) > 0, image.src);
+    assert.ok((image.height ?? 0) > 0, image.src);
+    assert.notEqual(assetFor(image.src), undefined, image.src);
+  }
+
+  const codeBlocks = allBlocks.filter(
+    (block): block is Extract<(typeof allBlocks)[number], { type: 'code' }> =>
+      block.type === 'code',
+  );
+  assert.equal(codeBlocks.length, 24);
+  const colors = new Set<string>();
+  for (const code of codeBlocks) {
+    assert.ok(code.tokens.length > 0, code.lang);
+    assert.equal(
+      code.tokens
+        .map((line) => line.map((token) => token.v).join(''))
+        .join('\n'),
+      code.text.replace(/\n$/, ''),
+      `token 拼接要与原文一致：${code.lang}`,
+    );
+    for (const token of code.tokens.flat()) {
+      assert.match(token.l, /^#[0-9a-fA-F]{6}$/);
+      assert.match(token.d, /^#[0-9a-fA-F]{6}$/);
+      colors.add(token.l);
+    }
+  }
+  assert.ok(colors.size > 5, '代码块应带多色语法高亮');
+});

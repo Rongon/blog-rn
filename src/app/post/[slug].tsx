@@ -4,6 +4,7 @@
  */
 import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ArticleMarkdown } from '@/components/article-markdown';
 import { AiAssistantButton } from '@/components/ai-assistant-button';
 import { CommentSection } from '@/components/comment-section';
 import { Cover } from '@/components/cover';
@@ -67,13 +68,7 @@ export default function PostDetailScreen() {
         </Card>
 
         <Card style={styles.articleCard}>
-          {post.paragraphs.map((paragraph, index) => (
-            <Text
-              key={index}
-              style={[type.bodyMedium, styles.paragraph, { color: colors.ink }]}>
-              {paragraph}
-            </Text>
-          ))}
+          <ArticleMarkdown blocks={post.blocks} />
         </Card>
 
         <Card style={styles.commentsCard}>
@@ -104,6 +99,5 @@ const styles = StyleSheet.create({
   summary: { marginTop: 12 },
   tags: { marginTop: 10 },
   articleCard: { marginTop: 14 },
-  paragraph: { marginBottom: 16 },
   commentsCard: { marginTop: 14 },
 });

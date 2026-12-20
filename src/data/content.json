@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:14:45.345Z",
+  "generatedAt": "2026-12-20T08:46:38.624Z",
   "posts": [
     {
       "slug": "first-screen-30mb-to-1mb",
@@ -102,6 +102,111 @@
           ]
         },
         {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [],
+            [
+              {
+                "t": "text",
+                "v": "优化前"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "现在"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "首屏传输量"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "29.2 MB"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "1.3 MB"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "Performance"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "52（区间 46–76）"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "99（区间 99–100）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "LCP"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "8,673 ms（区间 5,579–9,336）"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "694 ms（区间 451–748）"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "CLS"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "0.548"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "0"
+                }
+              ]
+            ]
+          ]
+        },
+        {
           "type": "p",
           "inlines": [
             {
@@ -121,7 +226,9 @@
         {
           "type": "img",
           "src": "images/tech/transfer-slow-vs-fast.webp",
-          "alt": "首屏传输构成：优化前 29.2 MB，现在 1.3 MB"
+          "alt": "首屏传输构成：优化前 29.2 MB，现在 1.3 MB",
+          "width": 1200,
+          "height": 540
         },
         {
           "type": "h",
@@ -275,6 +382,116 @@
           ]
         },
         {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "t": "text",
+                "v": "类型"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "优化前"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "占比"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "图片"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "28.7 MB"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "98%"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "脚本"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "0.43 MB"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "1.5%"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "样式"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "56 KB"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "0.2%"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "字体"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "33 KB"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "0.1%"
+                }
+              ]
+            ]
+          ]
+        },
+        {
           "type": "p",
           "inlines": [
             {
@@ -323,7 +540,85 @@
         {
           "type": "code",
           "lang": "js",
-          "text": "await sharp(src)\n  .webp({ quality: 80, effort: 6 })\n  .toFile(dest)"
+          "text": "await sharp(src)\n  .webp({ quality: 80, effort: 6 })\n  .toFile(dest)",
+          "tokens": [
+            [
+              {
+                "v": "await",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "sharp",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(src)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  .",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "webp",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "({ quality: ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "80",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ", effort: ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "6",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " })",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  .",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "toFile",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(dest)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -398,7 +693,192 @@
         {
           "type": "code",
           "lang": "html",
-          "text": "<img\n  src=\"/images/photos/coast-10-1200.webp\"\n  srcset=\"/images/photos/coast-10-400.webp 400w,\n          /images/photos/coast-10-800.webp 800w,\n          /images/photos/coast-10-1200.webp 1200w\"\n  sizes=\"(max-width: 899px) calc(100vw - 48px), 325px\"\n  width=\"3000\" height=\"3750\"\n  loading=\"lazy\" decoding=\"async\"\n/>"
+          "text": "<img\n  src=\"/images/photos/coast-10-1200.webp\"\n  srcset=\"/images/photos/coast-10-400.webp 400w,\n          /images/photos/coast-10-800.webp 800w,\n          /images/photos/coast-10-1200.webp 1200w\"\n  sizes=\"(max-width: 899px) calc(100vw - 48px), 325px\"\n  width=\"3000\" height=\"3750\"\n  loading=\"lazy\" decoding=\"async\"\n/>",
+          "tokens": [
+            [
+              {
+                "v": "<",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "img",
+                "l": "#22863A",
+                "d": "#85E89D"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "src",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"/images/photos/coast-10-1200.webp\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "srcset",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"/images/photos/coast-10-400.webp 400w,",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "          /images/photos/coast-10-800.webp 800w,",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "          /images/photos/coast-10-1200.webp 1200w\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "sizes",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"(max-width: 899px) calc(100vw - 48px), 325px\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "width",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"3000\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "height",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"3750\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "loading",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"lazy\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "decoding",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"async\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "/>",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -698,6 +1178,71 @@
           ]
         },
         {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [],
+            [
+              {
+                "t": "text",
+                "v": "改之前"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "改之后"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "入口 JS（压缩后）"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "295 KB"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "92 KB"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "入口 CSS（压缩后）"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "51 KB"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "15 KB"
+                }
+              ]
+            ]
+          ]
+        },
+        {
           "type": "p",
           "inlines": [
             {
@@ -845,7 +1390,9 @@
         {
           "type": "img",
           "src": "images/tech/transfer-by-step.webp",
-          "alt": "十项优化之后，首屏总传输量的变化"
+          "alt": "十项优化之后，首屏总传输量的变化",
+          "width": 1200,
+          "height": 620
         },
         {
           "type": "h",
@@ -869,7 +1416,9 @@
         {
           "type": "img",
           "src": "images/tech/perf-score-runs.webp",
-          "alt": "冷缓存连跑五次的分数分布"
+          "alt": "冷缓存连跑五次的分数分布",
+          "width": 1200,
+          "height": 560
         },
         {
           "type": "p",
@@ -1166,7 +1715,217 @@
         {
           "type": "code",
           "lang": "html",
-          "text": "<link rel=\"preload\" as=\"image\" media=\"(min-width: 900px)\"\n      href=\"%BASE_URL%images/photos/coast-10-1200.webp\" />\n<link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin\n      href=\"%BASE_URL%fonts/pt-serif-latin-400.woff2\" />"
+          "text": "<link rel=\"preload\" as=\"image\" media=\"(min-width: 900px)\"\n      href=\"%BASE_URL%images/photos/coast-10-1200.webp\" />\n<link rel=\"preload\" as=\"font\" type=\"font/woff2\" crossorigin\n      href=\"%BASE_URL%fonts/pt-serif-latin-400.woff2\" />",
+          "tokens": [
+            [
+              {
+                "v": "<",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "link",
+                "l": "#22863A",
+                "d": "#85E89D"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "rel",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"preload\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "as",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"image\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "media",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"(min-width: 900px)\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "href",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"%BASE_URL%images/photos/coast-10-1200.webp\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " />",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "<",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "link",
+                "l": "#22863A",
+                "d": "#85E89D"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "rel",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"preload\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "as",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"font\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "type",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"font/woff2\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "crossorigin",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              }
+            ],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "href",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"%BASE_URL%fonts/pt-serif-latin-400.woff2\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " />",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -1189,7 +1948,9 @@
         {
           "type": "img",
           "src": "images/tech/lcp-preload-ab.webp",
-          "alt": "关掉 preload 之后的 LCP 对比"
+          "alt": "关掉 preload 之后的 LCP 对比",
+          "width": 1200,
+          "height": 430
         },
         {
           "type": "h",
@@ -1362,6 +2123,86 @@
               "t": "text",
               "v": "数据"
             }
+          ]
+        },
+        {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "t": "text",
+                "v": "版本"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "LCP（三次）"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "中位数"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "有 preload"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "1,237 / 1,237 / 1,253 ms"
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "1,237 ms"
+                    }
+                  ]
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "无 preload"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "1,423 / 1,418 / 1,430 ms"
+                }
+              ],
+              [
+                {
+                  "t": "strong",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "1,423 ms"
+                    }
+                  ]
+                }
+              ]
+            ]
           ]
         },
         {
@@ -1650,6 +2491,57 @@
           ]
         },
         {
+          "type": "table",
+          "align": [
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "t": "text",
+                "v": "路径"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "是什么"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "code",
+                  "v": "/Blog/naive/"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "优化前，也就是动手优化之前的样子"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "code",
+                  "v": "/Blog/"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "优化后，现在线上这一版"
+                }
+              ]
+            ]
+          ]
+        },
+        {
           "type": "p",
           "inlines": [
             {
@@ -1722,6 +2614,264 @@
           ]
         },
         {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "t": "text",
+                "v": "优化项"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "优化前的写法（基线）"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "优化后的写法"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "一、图片格式"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": ".jpg"
+                },
+                {
+                  "t": "text",
+                  "v": "，原图直出"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": ".webp"
+                },
+                {
+                  "t": "text",
+                  "v": "，"
+                },
+                {
+                  "t": "code",
+                  "v": "sharp"
+                },
+                {
+                  "t": "text",
+                  "v": " 转码"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "二、响应式图片"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "<img>"
+                },
+                {
+                  "t": "text",
+                  "v": " 一个标签"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "ResponsiveImage.vue"
+                },
+                {
+                  "t": "text",
+                  "v": "："
+                },
+                {
+                  "t": "code",
+                  "v": "srcset"
+                },
+                {
+                  "t": "text",
+                  "v": " + "
+                },
+                {
+                  "t": "code",
+                  "v": "sizes"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "三、懒加载"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "立即加载"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "loading=\"lazy\""
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "四、宽高属性"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "不带 "
+                },
+                {
+                  "t": "code",
+                  "v": "width"
+                },
+                {
+                  "t": "text",
+                  "v": " / "
+                },
+                {
+                  "t": "code",
+                  "v": "height"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "从清单里读真实尺寸写进标签"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "五、路由代码分割"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "所有页面静态导入"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "() => import()"
+                },
+                {
+                  "t": "text",
+                  "v": " 按路由拆包"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "六、Element Plus"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "整包 "
+                },
+                {
+                  "t": "code",
+                  "v": "app.use(ElementPlus)"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "只注册用到的 5 个组件"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "八、登录态位置"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "启动时同步 "
+                },
+                {
+                  "t": "code",
+                  "v": "init()"
+                },
+                {
+                  "t": "text",
+                  "v": "，SDK 进入口包"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "顶栏异步挂载，SDK 出首屏包"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "九、预加载"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "没有 "
+                },
+                {
+                  "t": "code",
+                  "v": "<link rel=\"preload\">"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "题图和字体各一条"
+                }
+              ]
+            ]
+          ]
+        },
+        {
           "type": "p",
           "inlines": [
             {
@@ -1742,7 +2892,185 @@
         {
           "type": "code",
           "lang": "bash",
-          "text": "src/components/ResponsiveImage.naive.vue   # 基线：一个 img + 原图\nsrc/components/ResponsiveImage.vue         # 优化后：srcset / sizes / 懒加载 / 宽高\nsrc/router/index.naive.ts                  # 基线：静态导入所有页面\nsrc/router/index.ts                        # 优化后：按路由拆包\nsrc/plugins/element.naive.ts               # 基线：整包注册\nsrc/plugins/element.ts                     # 优化后：按需注册\nsrc/main.naive.ts / index.naive.html       # 基线入口：同步 init、不带 preload\nsrc/main.ts / index.html                   # 优化后入口"
+          "text": "src/components/ResponsiveImage.naive.vue   # 基线：一个 img + 原图\nsrc/components/ResponsiveImage.vue         # 优化后：srcset / sizes / 懒加载 / 宽高\nsrc/router/index.naive.ts                  # 基线：静态导入所有页面\nsrc/router/index.ts                        # 优化后：按路由拆包\nsrc/plugins/element.naive.ts               # 基线：整包注册\nsrc/plugins/element.ts                     # 优化后：按需注册\nsrc/main.naive.ts / index.naive.html       # 基线入口：同步 init、不带 preload\nsrc/main.ts / index.html                   # 优化后入口",
+          "tokens": [
+            [
+              {
+                "v": "src/components/ResponsiveImage.naive.vue",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "   ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 基线：一个 img + 原图",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "src/components/ResponsiveImage.vue",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "         ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 优化后：srcset / sizes / 懒加载 / 宽高",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "src/router/index.naive.ts",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "                  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 基线：静态导入所有页面",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "src/router/index.ts",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "                        ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 优化后：按路由拆包",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "src/plugins/element.naive.ts",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "               ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 基线：整包注册",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "src/plugins/element.ts",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "                     ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 优化后：按需注册",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "src/main.naive.ts",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "/",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "index.naive.html",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "       ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 基线入口：同步 init、不带 preload",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "src/main.ts",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "/",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "index.html",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "                   ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 优化后入口",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -1772,7 +3100,123 @@
         {
           "type": "code",
           "lang": "bash",
-          "text": "pnpm build --mode ghpages          # 优化后 → dist/       base = /Blog/\npnpm exec vite build --mode naive  # 优化前 → dist-naive/ base = /Blog/naive/"
+          "text": "pnpm build --mode ghpages          # 优化后 → dist/       base = /Blog/\npnpm exec vite build --mode naive  # 优化前 → dist-naive/ base = /Blog/naive/",
+          "tokens": [
+            [
+              {
+                "v": "pnpm",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "build",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--mode",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "ghpages",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "          ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 优化后 → dist/       base = /Blog/",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "pnpm",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "exec",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "vite",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "build",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--mode",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "naive",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "# 优化前 → dist-naive/ base = /Blog/naive/",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -2418,6 +3862,136 @@
           ]
         },
         {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "t": "text",
+                "v": "批次"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "单次分数"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "极差"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "代码分割那一版（3 次）"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "95 / 93 / 91"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "4"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "按需引入那一版（3 次）"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "90 / 98 / 97"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "8"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "图片质量那一版（3 次）"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "95 / 89 / 94"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "6"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "冷缓存优化后"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "95 / 94 / 94 / 97 / 95"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "3"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "冷缓存优化前"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "38 / 46 / 46 / 52 / 43"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "14"
+                }
+              ]
+            ]
+          ]
+        },
+        {
           "type": "p",
           "inlines": [
             {
@@ -2438,7 +4012,9 @@
         {
           "type": "img",
           "src": "images/tech/perf-score-runs.webp",
-          "alt": "同一份代码连跑 5 次，优化后与优化前的分数分布"
+          "alt": "同一份代码连跑 5 次，优化后与优化前的分数分布",
+          "width": 1200,
+          "height": 560
         },
         {
           "type": "h",
@@ -2667,7 +4243,277 @@
         {
           "type": "code",
           "lang": "bash",
-          "text": "# 每次都用一个全新的用户目录，跑完删掉\nfor i in 1 2 3 4 5; do\n  npx lighthouse https://rongon.github.io/Blog/ \\\n    --preset=desktop \\\n    --output=json \\\n    --output-path=./perf/cold-fast-run$i.json \\\n    --chrome-flags=\"--user-data-dir=$(mktemp -d)\" \\\n    --quiet\ndone"
+          "text": "# 每次都用一个全新的用户目录，跑完删掉\nfor i in 1 2 3 4 5; do\n  npx lighthouse https://rongon.github.io/Blog/ \\\n    --preset=desktop \\\n    --output=json \\\n    --output-path=./perf/cold-fast-run$i.json \\\n    --chrome-flags=\"--user-data-dir=$(mktemp -d)\" \\\n    --quiet\ndone",
+          "tokens": [
+            [
+              {
+                "v": "# 每次都用一个全新的用户目录，跑完删掉",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "for",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " i ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "in",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "1",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "2",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "3",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "4",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "5",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "; ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "do",
+                "l": "#D73A49",
+                "d": "#F97583"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "npx",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "lighthouse",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "https://rongon.github.io/Blog/",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\\",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--preset=desktop",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\\",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--output=json",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\\",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--output-path=./perf/cold-fast-run",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "$i",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ".json",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\\",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--chrome-flags=",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "\"--user-data-dir=$(",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "mktemp",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "-d",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ")\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\\",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--quiet",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "done",
+                "l": "#D73A49",
+                "d": "#F97583"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -2904,7 +4750,9 @@
         {
           "type": "img",
           "src": "images/tech/types-three-layers.webp",
-          "alt": "类型能证明的三层：形状、契约、业务"
+          "alt": "类型能证明的三层：形状、契约、业务",
+          "width": 1200,
+          "height": 460
         },
         {
           "type": "h",
@@ -2944,7 +4792,604 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "interface CommentRow {\n  id: string\n  created_at: string\n  post_slug: string\n  author_id: string\n  author_name: string\n  body: string\n  client_id: string\n}\n\nexport interface Comment {\n  id: string\n  postSlug: string\n  authorId: string\n  authorName: string\n  body: string\n  createdAt: string\n  clientId: string\n}\n\nfunction mapRow(row: CommentRow): Comment {\n  return {\n    id: row.id,\n    postSlug: row.post_slug,\n    authorId: row.author_id,\n    authorName: row.author_name,\n    body: row.body,\n    createdAt: row.created_at,\n    clientId: row.client_id,\n  }\n}"
+          "text": "interface CommentRow {\n  id: string\n  created_at: string\n  post_slug: string\n  author_id: string\n  author_name: string\n  body: string\n  client_id: string\n}\n\nexport interface Comment {\n  id: string\n  postSlug: string\n  authorId: string\n  authorName: string\n  body: string\n  createdAt: string\n  clientId: string\n}\n\nfunction mapRow(row: CommentRow): Comment {\n  return {\n    id: row.id,\n    postSlug: row.post_slug,\n    authorId: row.author_id,\n    authorName: row.author_name,\n    body: row.body,\n    createdAt: row.created_at,\n    clientId: row.client_id,\n  }\n}",
+          "tokens": [
+            [
+              {
+                "v": "interface",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "CommentRow",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "id",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "created_at",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "post_slug",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "author_id",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "author_name",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "body",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "client_id",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "export",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "interface",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "Comment",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "id",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "postSlug",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "authorId",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "authorName",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "body",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "createdAt",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "clientId",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "function",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "mapRow",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "row",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "CommentRow",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": ")",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "Comment",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    id: row.id,",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    postSlug: row.post_slug,",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    authorId: row.author_id,",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    authorName: row.author_name,",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    body: row.body,",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    createdAt: row.created_at,",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    clientId: row.client_id,",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  }",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3005,7 +5450,99 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "export interface Comment {\n  // ...\n  /** 乐观更新用：这条还在路上（本地临时态，不来自服务端） */\n  pending?: boolean\n}"
+          "text": "export interface Comment {\n  // ...\n  /** 乐观更新用：这条还在路上（本地临时态，不来自服务端） */\n  pending?: boolean\n}",
+          "tokens": [
+            [
+              {
+                "v": "export",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "interface",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "Comment",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// ...",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "/** 乐观更新用：这条还在路上（本地临时态，不来自服务端） */",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "pending",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": "?:",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "boolean",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3027,7 +5564,158 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "// 时间显示：还在路上的那条没有可信的 createdAt\n<span>{{ c.pending ? '发送中…' : formatTime(c.createdAt) }}</span>\n\n// 能不能删：还在路上的那条不能删（服务端还没有它）\nreturn Boolean(auth.user && auth.user.id === c.authorId && !c.pending)"
+          "text": "// 时间显示：还在路上的那条没有可信的 createdAt\n<span>{{ c.pending ? '发送中…' : formatTime(c.createdAt) }}</span>\n\n// 能不能删：还在路上的那条不能删（服务端还没有它）\nreturn Boolean(auth.user && auth.user.id === c.authorId && !c.pending)",
+          "tokens": [
+            [
+              {
+                "v": "// 时间显示：还在路上的那条没有可信的 createdAt",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "<",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "span",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": ">{{ c.pending ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "?",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'发送中…'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "formatTime",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(c.createdAt) }}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "</",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": "span",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ">",
+                "l": "#D73A49",
+                "d": "#F97583"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "// 能不能删：还在路上的那条不能删（服务端还没有它）",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "Boolean",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(auth.user ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "&&",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " auth.user.id ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "===",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " c.authorId ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "&&",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "!",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": "c.pending)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3114,7 +5802,140 @@
         {
           "type": "code",
           "lang": "vue",
-          "text": "<script setup lang=\"ts\">\nconst props = defineProps<{ postSlug: string }>()\n</script>"
+          "text": "<script setup lang=\"ts\">\nconst props = defineProps<{ postSlug: string }>()\n</script>",
+          "tokens": [
+            [
+              {
+                "v": "<",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "script",
+                "l": "#22863A",
+                "d": "#85E89D"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "setup",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "lang",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "\"ts\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ">",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "props",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "defineProps",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "<{ ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "postSlug",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " }>()",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "</",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "script",
+                "l": "#22863A",
+                "d": "#85E89D"
+              },
+              {
+                "v": ">",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3209,7 +6030,144 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "const entry = IMAGE_MANIFEST[raw]\nif (entry) {\n  token.attrSet('width', String(entry.w))\n  token.attrSet('height', String(entry.h))\n}"
+          "text": "const entry = IMAGE_MANIFEST[raw]\nif (entry) {\n  token.attrSet('width', String(entry.w))\n  token.attrSet('height', String(entry.h))\n}",
+          "tokens": [
+            [
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "entry",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "IMAGE_MANIFEST",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "[raw]",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (entry) {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'width'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "String",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(entry.w))",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'height'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "String",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(entry.h))",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3349,7 +6307,26 @@
         {
           "type": "code",
           "lang": "json",
-          "text": "\"noUncheckedIndexedAccess\": true"
+          "text": "\"noUncheckedIndexedAccess\": true",
+          "tokens": [
+            [
+              {
+                "v": "\"noUncheckedIndexedAccess\"",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ": ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "true",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3409,7 +6386,73 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "// 正则 exec 的结果里，捕获组 m[1] 在某些分支下确实是 undefined\nout.push({ text: m[1] ?? '', bold: true })"
+          "text": "// 正则 exec 的结果里，捕获组 m[1] 在某些分支下确实是 undefined\nout.push({ text: m[1] ?? '', bold: true })",
+          "tokens": [
+            [
+              {
+                "v": "// 正则 exec 的结果里，捕获组 m[1] 在某些分支下确实是 undefined",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "out.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "push",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "({ text: m[",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "1",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "] ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "??",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "''",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", bold: ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "true",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " })",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3463,7 +6506,107 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "export class CommentError extends Error {\n  code: string\n  // ...\n}"
+          "text": "export class CommentError extends Error {\n  code: string\n  // ...\n}",
+          "tokens": [
+            [
+              {
+                "v": "export",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "class",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "CommentError",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "extends",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "Error",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "code",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// ...",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3485,7 +6628,51 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "if (err.code === 'RATE_LIMITED') { /* ... */ }"
+          "text": "if (err.code === 'RATE_LIMITED') { /* ... */ }",
+          "tokens": [
+            [
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (err.code ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "===",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'RATE_LIMITED'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ") { ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "/* ... */",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              },
+              {
+                "v": " }",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3540,7 +6727,232 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "export type CommentErrorCode =\n  | 'EMPTY' | 'TOO_LONG' | 'BANNED'\n  | 'RATE_LIMITED' | 'DUPLICATE' | 'INVALID'\n  | 'FORBIDDEN' | 'UNAUTHORIZED' | 'UNKNOWN'"
+          "text": "export type CommentErrorCode =\n  | 'EMPTY' | 'TOO_LONG' | 'BANNED'\n  | 'RATE_LIMITED' | 'DUPLICATE' | 'INVALID'\n  | 'FORBIDDEN' | 'UNAUTHORIZED' | 'UNKNOWN'",
+          "tokens": [
+            [
+              {
+                "v": "export",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "type",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "CommentErrorCode",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'EMPTY'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'TOO_LONG'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'BANNED'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'RATE_LIMITED'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'DUPLICATE'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'INVALID'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'FORBIDDEN'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'UNAUTHORIZED'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "|",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'UNKNOWN'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3600,6 +7012,96 @@
               "t": "text",
               "v": "三层，一层比一层弱："
             }
+          ]
+        },
+        {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "t": "text",
+                "v": "层"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "类型能不能管"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "例子"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "形状对"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "能，编译期保证"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "字段名、字段类型、有没有漏"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "契约对"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "能，编译期保证"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "组件要什么参数、函数返回什么"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "业务对"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "不能"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "「评论该不该在这里显示」这种判断"
+                }
+              ]
+            ]
           ]
         },
         {
@@ -3712,6 +7214,96 @@
           ]
         },
         {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "t": "text",
+                "v": "做法"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "谁在解析"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "代价"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "客户端解析"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "每个访客的浏览器"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "要下载解析器 + 高亮器，首屏多等一截"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "构建时解析"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "构建机器，跑一次"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "改文章要重新构建部署"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "服务端渲染"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "服务器"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "需要后端或 SSR 部署，个人站不划算"
+                }
+              ]
+            ]
+          ]
+        },
+        {
           "type": "p",
           "inlines": [
             {
@@ -3736,7 +7328,9 @@
         {
           "type": "img",
           "src": "images/tech/markdown-pipeline.webp",
-          "alt": "两条链路：浏览器解析 vs 构建时解析"
+          "alt": "两条链路：浏览器解析 vs 构建时解析",
+          "width": 1200,
+          "height": 560
         },
         {
           "type": "h",
@@ -3768,7 +7362,731 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "export default function markdownPlugin(): Plugin {\n  return {\n    name: 'blog:markdown',\n    enforce: 'pre', // 见下一节，这行是必须的\n\n    async transform(src, id) {\n      const [file] = id.split('?')\n      if (!file.endsWith('.md')) return\n\n      const { data, body } = parseFrontmatter(src)\n      const md = new MarkdownIt({ html: false })\n      const html = md.render(body)\n\n      // 返回给 Vite 的不是 HTML，而是一段 JS 源码\n      return {\n        code: [\n          `export const meta = ${JSON.stringify(data)}`,\n          `export const toc = ${JSON.stringify(toc)}`,\n          `export const html = ${JSON.stringify(html)}`,\n        ].join('\\n'),\n        map: null,\n      }\n    },\n  }\n}"
+          "text": "export default function markdownPlugin(): Plugin {\n  return {\n    name: 'blog:markdown',\n    enforce: 'pre', // 见下一节，这行是必须的\n\n    async transform(src, id) {\n      const [file] = id.split('?')\n      if (!file.endsWith('.md')) return\n\n      const { data, body } = parseFrontmatter(src)\n      const md = new MarkdownIt({ html: false })\n      const html = md.render(body)\n\n      // 返回给 Vite 的不是 HTML，而是一段 JS 源码\n      return {\n        code: [\n          `export const meta = ${JSON.stringify(data)}`,\n          `export const toc = ${JSON.stringify(toc)}`,\n          `export const html = ${JSON.stringify(html)}`,\n        ].join('\\n'),\n        map: null,\n      }\n    },\n  }\n}",
+          "tokens": [
+            [
+              {
+                "v": "export",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "default",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "function",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "markdownPlugin",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "()",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "Plugin",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    name: ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'blog:markdown'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ",",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    enforce: ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'pre'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 见下一节，这行是必须的",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "async",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "transform",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "src",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "id",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ") {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " [",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "file",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "] ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " id.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "split",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'?'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ")",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "!",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": "file.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "endsWith",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'.md'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ")) ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " { ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "data",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "body",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " } ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "parseFrontmatter",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(src)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "md",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "new",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "MarkdownIt",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "({ html: ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "false",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " })",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "html",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " md.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "render",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(body)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 返回给 Vite 的不是 HTML，而是一段 JS 源码",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "        code: [",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "          ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "`export const meta = ${",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "JSON",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ".",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "stringify",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "data",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ")",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "}`",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ",",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "          ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "`export const toc = ${",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "JSON",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ".",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "stringify",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "toc",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ")",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "}`",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ",",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "          ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "`export const html = ${",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "JSON",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ".",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "stringify",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "html",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ")",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "}`",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ",",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "        ].",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "join",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "\\n",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "),",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "        map: ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "null",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ",",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "      }",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    },",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  }",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -3970,7 +8288,434 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "md.renderer.rules.heading_open = (tokens, idx, options, _env, self) => {\n  const token = tokens[idx]\n  const level = Number(token.tag.slice(1))\n  if (level === 2 || level === 3) {\n    const anchor = makeSlug(textOf(tokens[idx + 1]), usedIds)\n    token.attrSet('id', anchor)   // 给标题一个 id，锚点链接才有落点\n    toc.push({ id: anchor, text, level })\n  }\n  return self.renderToken(tokens, idx, options)\n}"
+          "text": "md.renderer.rules.heading_open = (tokens, idx, options, _env, self) => {\n  const token = tokens[idx]\n  const level = Number(token.tag.slice(1))\n  if (level === 2 || level === 3) {\n    const anchor = makeSlug(textOf(tokens[idx + 1]), usedIds)\n    token.attrSet('id', anchor)   // 给标题一个 id，锚点链接才有落点\n    toc.push({ id: anchor, text, level })\n  }\n  return self.renderToken(tokens, idx, options)\n}",
+          "tokens": [
+            [
+              {
+                "v": "md.renderer.rules.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "heading_open",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "tokens",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "idx",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "options",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "_env",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "self",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ") ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=>",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "token",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " tokens[idx]",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "level",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "Number",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(token.tag.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "slice",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "1",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "))",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (level ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "===",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "2",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "||",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " level ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "===",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "3",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ") {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "anchor",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "makeSlug",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "textOf",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(tokens[idx ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "+",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "1",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "]), usedIds)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'id'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", anchor)   ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 给标题一个 id，锚点链接才有落点",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "    toc.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "push",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "({ id: anchor, text, level })",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  }",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " self.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "renderToken",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(tokens, idx, options)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -4053,7 +8798,498 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "md.renderer.rules.image = (tokens, idx, options, env, self) => {\n  const entry = IMAGE_MANIFEST[raw]      // 由图片脚本生成的清单\n\n  if (entry) {\n    token.attrSet('srcset', candidates.join(', '))  // 1. 响应式：给出每一档宽度\n    token.attrSet('sizes', ARTICLE_IMAGE_SIZES)     //    并告诉浏览器它会被显示多宽\n    token.attrSet('width', String(entry.w))         // 2. 预留位置，防 CLS\n    token.attrSet('height', String(entry.h))\n  }\n\n  token.attrs[srcIndex][1] = withBase(raw)          // 3. 补 base 前缀\n  token.attrSet('loading', 'lazy')\n  token.attrSet('decoding', 'async')\n\n  return renderImage(tokens, idx, options, env, self)\n}"
+          "text": "md.renderer.rules.image = (tokens, idx, options, env, self) => {\n  const entry = IMAGE_MANIFEST[raw]      // 由图片脚本生成的清单\n\n  if (entry) {\n    token.attrSet('srcset', candidates.join(', '))  // 1. 响应式：给出每一档宽度\n    token.attrSet('sizes', ARTICLE_IMAGE_SIZES)     //    并告诉浏览器它会被显示多宽\n    token.attrSet('width', String(entry.w))         // 2. 预留位置，防 CLS\n    token.attrSet('height', String(entry.h))\n  }\n\n  token.attrs[srcIndex][1] = withBase(raw)          // 3. 补 base 前缀\n  token.attrSet('loading', 'lazy')\n  token.attrSet('decoding', 'async')\n\n  return renderImage(tokens, idx, options, env, self)\n}",
+          "tokens": [
+            [
+              {
+                "v": "md.renderer.rules.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "image",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "tokens",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "idx",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "options",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "env",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "self",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ") ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=>",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "entry",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "IMAGE_MANIFEST",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "[raw]      ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 由图片脚本生成的清单",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (entry) {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'srcset'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", candidates.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "join",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "', '",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "))  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 1. 响应式：给出每一档宽度",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "    token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'sizes'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "ARTICLE_IMAGE_SIZES",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ")     ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "//    并告诉浏览器它会被显示多宽",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "    token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'width'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "String",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(entry.w))         ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 2. 预留位置，防 CLS",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "    token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'height'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "String",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(entry.h))",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  }",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "  token.attrs[srcIndex][",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "1",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": "] ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "withBase",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(raw)          ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 3. 补 base 前缀",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "  token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'loading'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'lazy'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ")",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  token.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "attrSet",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'decoding'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'async'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ")",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "renderImage",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(tokens, idx, options, env, self)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -4357,7 +9593,9 @@
         {
           "type": "img",
           "src": "images/tech/optimistic-flow.webp",
-          "alt": "乐观更新的状态流转：上屏、成功替换、失败回滚"
+          "alt": "乐观更新的状态流转：上屏、成功替换、失败回滚",
+          "width": 1200,
+          "height": 520
         },
         {
           "type": "h",
@@ -4381,7 +9619,237 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "// 1. 本地临时 id：只活在浏览器内存里，用来在列表里「认出这条」\nfunction makeTempId(): string {\n  return `tmp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`\n}\n\n// 2. clientId：幂等键，会写进数据库\nconst clientId = crypto.randomUUID()"
+          "text": "// 1. 本地临时 id：只活在浏览器内存里，用来在列表里「认出这条」\nfunction makeTempId(): string {\n  return `tmp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`\n}\n\n// 2. clientId：幂等键，会写进数据库\nconst clientId = crypto.randomUUID()",
+          "tokens": [
+            [
+              {
+                "v": "// 1. 本地临时 id：只活在浏览器内存里，用来在列表里「认出这条」",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "function",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "makeTempId",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "()",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ":",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "string",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "`tmp-${",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "Date",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ".",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "now",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "()",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "}-${",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "Math",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ".",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "random",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "().",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "toString",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "36",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ").",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "slice",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "2",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ", ",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "8",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ")",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "}`",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "// 2. clientId：幂等键，会写进数据库",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "clientId",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " crypto.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "randomUUID",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "()",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "ul",
@@ -4475,7 +9943,421 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "// 先上屏\ncomments.value = [optimistic, ...comments.value]\ndraft.value = ''\n\ntry {\n  const saved = await createComment({ ...input, clientId })\n  // 按临时 id 找位置替换，不是 pop\n  const i = comments.value.findIndex((c) => c.id === optimistic.id)\n  if (i > -1) comments.value[i] = { ...saved, pending: false }\n} catch (err) {\n  // 按临时 id 精确删除\n  comments.value = comments.value.filter((c) => c.id !== optimistic.id)\n  draft.value = text // 把用户打的字还回去\n}"
+          "text": "// 先上屏\ncomments.value = [optimistic, ...comments.value]\ndraft.value = ''\n\ntry {\n  const saved = await createComment({ ...input, clientId })\n  // 按临时 id 找位置替换，不是 pop\n  const i = comments.value.findIndex((c) => c.id === optimistic.id)\n  if (i > -1) comments.value[i] = { ...saved, pending: false }\n} catch (err) {\n  // 按临时 id 精确删除\n  comments.value = comments.value.filter((c) => c.id !== optimistic.id)\n  draft.value = text // 把用户打的字还回去\n}",
+          "tokens": [
+            [
+              {
+                "v": "// 先上屏",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "comments.value ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " [optimistic, ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "...",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": "comments.value]",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "draft.value ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "''",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "try",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "saved",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "await",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "createComment",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "({ ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "...",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": "input, clientId })",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 按临时 id 找位置替换，不是 pop",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "i",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " comments.value.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "findIndex",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "((",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "c",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ") ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=>",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " c.id ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "===",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " optimistic.id)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (i ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": ">",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "-",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": "1",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ") comments.value[i] ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " { ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "...",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": "saved, pending: ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "false",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " }",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "} ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "catch",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (err) {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 按临时 id 精确删除",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "  comments.value ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " comments.value.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "filter",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "((",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "c",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ") ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=>",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " c.id ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "!==",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " optimistic.id)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  draft.value ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " text ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 把用户打的字还回去",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -4614,7 +10496,288 @@
         {
           "type": "code",
           "lang": "ts",
-          "text": "if (error) {\n  const { data: existing } = await supabase\n    .from('comments')\n    .select(COLUMNS)\n    .eq('author_id', input.authorId)\n    .eq('client_id', input.clientId)\n    .maybeSingle()\n\n  // 已经存在 → 说明上一次其实成功了，直接当成成功返回\n  if (existing) return mapRow(existing)\n\n  throw translateError(error)\n}"
+          "text": "if (error) {\n  const { data: existing } = await supabase\n    .from('comments')\n    .select(COLUMNS)\n    .eq('author_id', input.authorId)\n    .eq('client_id', input.clientId)\n    .maybeSingle()\n\n  // 已经存在 → 说明上一次其实成功了，直接当成成功返回\n  if (existing) return mapRow(existing)\n\n  throw translateError(error)\n}",
+          "tokens": [
+            [
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (error) {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "const",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " { ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "data",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ": ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "existing",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": " } ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "await",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " supabase",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    .",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "from",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'comments'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ")",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    .",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "select",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "COLUMNS",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ")",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    .",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "eq",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'author_id'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", input.authorId)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    .",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "eq",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'client_id'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", input.clientId)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    .",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "maybeSingle",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "()",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "// 已经存在 → 说明上一次其实成功了，直接当成成功返回",
+                "l": "#6A737D",
+                "d": "#6A737D"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (existing) ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "return",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "mapRow",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(existing)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "throw",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "translateError",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(error)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -4985,7 +11148,9 @@
         {
           "type": "img",
           "src": "images/photos/coast-07-1200.webp",
-          "alt": "清早的海雾"
+          "alt": "清早的海雾",
+          "width": 1200,
+          "height": 800
         },
         {
           "type": "p",
@@ -5013,7 +11178,9 @@
         {
           "type": "img",
           "src": "images/photos/coast-09-1200.webp",
-          "alt": "拍岸的浪"
+          "alt": "拍岸的浪",
+          "width": 1200,
+          "height": 901
         },
         {
           "type": "p",
@@ -5032,7 +11199,9 @@
         {
           "type": "img",
           "src": "images/photos/coast-11-1200.webp",
-          "alt": "礁石与浪花"
+          "alt": "礁石与浪花",
+          "width": 1200,
+          "height": 1800
         },
         {
           "type": "h",
@@ -5056,7 +11225,9 @@
         {
           "type": "img",
           "src": "images/photos/coast-03-1200.webp",
-          "alt": "正午的海面"
+          "alt": "正午的海面",
+          "width": 1200,
+          "height": 1600
         },
         {
           "type": "p",
@@ -5084,7 +11255,9 @@
         {
           "type": "img",
           "src": "images/photos/coast-10-1200.webp",
-          "alt": "岸边的路"
+          "alt": "岸边的路",
+          "width": 1200,
+          "height": 1500
         },
         {
           "type": "h",
@@ -5108,7 +11281,9 @@
         {
           "type": "img",
           "src": "images/photos/coast-01-1200.webp",
-          "alt": "斜射光下的礁石"
+          "alt": "斜射光下的礁石",
+          "width": 1200,
+          "height": 1600
         },
         {
           "type": "p",
@@ -5127,12 +11302,16 @@
         {
           "type": "img",
           "src": "images/photos/coast-05-1200.webp",
-          "alt": "浪打礁石"
+          "alt": "浪打礁石",
+          "width": 1200,
+          "height": 899
         },
         {
           "type": "img",
           "src": "images/photos/coast-06-1200.webp",
-          "alt": "远处的海岸线"
+          "alt": "远处的海岸线",
+          "width": 1200,
+          "height": 801
         },
         {
           "type": "h",
@@ -5156,37 +11335,51 @@
         {
           "type": "img",
           "src": "images/photos/coast-08-1200.webp",
-          "alt": "海边的树"
+          "alt": "海边的树",
+          "width": 1200,
+          "height": 837
         },
         {
           "type": "img",
           "src": "images/photos/coast-02-1200.webp",
-          "alt": "浪与沙滩"
+          "alt": "浪与沙滩",
+          "width": 1200,
+          "height": 800
         },
         {
           "type": "img",
           "src": "images/photos/coast-12-1200.webp",
-          "alt": "俯瞰海岸"
+          "alt": "俯瞰海岸",
+          "width": 1200,
+          "height": 799
         },
         {
           "type": "img",
           "src": "images/photos/coast-13-1200.webp",
-          "alt": "岩石与海水"
+          "alt": "岩石与海水",
+          "width": 1200,
+          "height": 850
         },
         {
           "type": "img",
           "src": "images/photos/coast-14-1200.webp",
-          "alt": "傍晚的海"
+          "alt": "傍晚的海",
+          "width": 1200,
+          "height": 798
         },
         {
           "type": "img",
           "src": "images/photos/coast-15-1200.webp",
-          "alt": "最后一张"
+          "alt": "最后一张",
+          "width": 1200,
+          "height": 800
         },
         {
           "type": "img",
           "src": "images/photos/coast-04-1200.webp",
-          "alt": "回程路上"
+          "alt": "回程路上",
+          "width": 1200,
+          "height": 750
         },
         {
           "type": "h",
@@ -5501,6 +11694,136 @@
           ]
         },
         {
+          "type": "table",
+          "align": [
+            null,
+            null,
+            null
+          ],
+          "header": [
+            [
+              {
+                "t": "text",
+                "v": "角色"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "浅色"
+              }
+            ],
+            [
+              {
+                "t": "text",
+                "v": "深色"
+              }
+            ]
+          ],
+          "rows": [
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "背景"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#f3f2ee"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#16181c"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "正文"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#1f0909"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#e8e6e1"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "分隔线"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#d6d2c9"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#2e323a"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "链接"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#065588"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#7fb4dd"
+                }
+              ]
+            ],
+            [
+              [
+                {
+                  "t": "text",
+                  "v": "数据/强调（唯一的彩色）"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#0d9488"
+                }
+              ],
+              [
+                {
+                  "t": "code",
+                  "v": "#2dd4bf"
+                }
+              ]
+            ]
+          ]
+        },
+        {
           "type": "p",
           "inlines": [
             {
@@ -5547,7 +11870,225 @@
         {
           "type": "code",
           "lang": "css",
-          "text": ":root {\n  --bg: #f3f2ee;\n  --ink: #1f0909;\n  --link: #065588;\n}\n\n[data-theme='dark'] {\n  --bg: #16181c;\n  --ink: #e8e6e1;\n  --link: #7fb4dd;\n}"
+          "text": ":root {\n  --bg: #f3f2ee;\n  --ink: #1f0909;\n  --link: #065588;\n}\n\n[data-theme='dark'] {\n  --bg: #16181c;\n  --ink: #e8e6e1;\n  --link: #7fb4dd;\n}",
+          "tokens": [
+            [
+              {
+                "v": ":root",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--bg",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ": ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "#f3f2ee",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ";",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--ink",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ": ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "#1f0909",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ";",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--link",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ": ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "#065588",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ";",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [],
+            [
+              {
+                "v": "[",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "data-theme",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": "'dark'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": "] {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--bg",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ": ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "#16181c",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ";",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--ink",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ": ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "#e8e6e1",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ";",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "--link",
+                "l": "#E36209",
+                "d": "#FFAB70"
+              },
+              {
+                "v": ": ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "#7fb4dd",
+                "l": "#005CC5",
+                "d": "#79B8FF"
+              },
+              {
+                "v": ";",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",
@@ -5680,7 +12221,211 @@
         {
           "type": "code",
           "lang": "html",
-          "text": "<script>\n  try {\n    var t = localStorage.getItem('p2026:theme')\n    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t)\n  } catch (e) {}\n</script>"
+          "text": "<script>\n  try {\n    var t = localStorage.getItem('p2026:theme')\n    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t)\n  } catch (e) {}\n</script>",
+          "tokens": [
+            [
+              {
+                "v": "<",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "script",
+                "l": "#22863A",
+                "d": "#85E89D"
+              },
+              {
+                "v": ">",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "try",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " {",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "var",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " t ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "=",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " localStorage.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "getItem",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'p2026:theme'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ")",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "    ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "if",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (t ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "===",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'dark'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "||",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " t ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "===",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'light'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ") document.documentElement.",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "setAttribute",
+                "l": "#6F42C1",
+                "d": "#B392F0"
+              },
+              {
+                "v": "(",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "'data-theme'",
+                "l": "#032F62",
+                "d": "#9ECBFF"
+              },
+              {
+                "v": ", t)",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "  } ",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "catch",
+                "l": "#D73A49",
+                "d": "#F97583"
+              },
+              {
+                "v": " (e) {}",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ],
+            [
+              {
+                "v": "</",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              },
+              {
+                "v": "script",
+                "l": "#22863A",
+                "d": "#85E89D"
+              },
+              {
+                "v": ">",
+                "l": "#24292E",
+                "d": "#E1E4E8"
+              }
+            ]
+          ]
         },
         {
           "type": "p",

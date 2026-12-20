@@ -9,13 +9,28 @@ export type Inline =
   | { t: 'link'; href: string; c: Inline[] }
   | { t: 'image'; src: string; alt: string };
 
+/** Shiki 的一个着色片段：v=原文，l=github-light 色，d=github-dark 色。 */
+export interface CodeToken {
+  v: string;
+  l: string;
+  d: string;
+}
+
+export type TableAlign = 'left' | 'center' | 'right' | null;
+
 export type Block =
   | { type: 'h'; level: number; inlines: Inline[] }
   | { type: 'p'; inlines: Inline[] }
-  | { type: 'code'; lang: string; text: string }
+  | { type: 'code'; lang: string; text: string; tokens: CodeToken[][] }
+  | {
+      type: 'table';
+      align: TableAlign[];
+      header: Inline[][];
+      rows: Inline[][][];
+    }
   | { type: 'quote'; blocks: Block[] }
   | { type: 'ul' | 'ol'; items: Block[][] }
-  | { type: 'img'; src: string; alt: string }
+  | { type: 'img'; src: string; alt: string; width?: number; height?: number }
   | { type: 'hr' };
 
 export interface Post {
@@ -28,7 +43,7 @@ export interface Post {
   date: string;
   readingMinutes: number;
   cover: string;
-  /** 纯文本段落：与 Flutter 详情页显示、搜索用的正文一致（由构建脚本生成）。 */
+  /** 纯文本段落：搜索用的正文索引（由构建脚本生成）；详情页渲染用 blocks。 */
   paragraphs: string[];
   blocks: Block[];
 }

@@ -1,7 +1,8 @@
 # 博客RN · Rongon's blog（React Native 版）
 
 用 **Expo SDK 58 + React Native 0.88 + TypeScript** 写的个人技术博客。这是站点的 **React Native 端**：
-内容与 Web 端同源，视觉与交互和已验收的 Flutter 端对齐（**冲突时以 Flutter 为准**），只是换了技术栈。
+内容与 Web 端同源；页面结构延续已验收的 Flutter 端，**文章正文以 Web 端为基准**（2026-12-20 起：
+标题、段落、图片、图注、引用、列表、代码块、表格都按 Web 的 `article.scss` 与 Shiki 主题对齐）。
 
 - 线上接口：`https://www.nognor.com/api`（EdgeOne Functions + PostgreSQL）
 - Web 端源码：`../Program2026`　Flutter 端源码：`../flutter`
@@ -19,7 +20,12 @@
 - **首页**：大标语 → 海岸题图 → 「最近写的」8 篇 → 「做过的项目」→ 「风景图片」九宫格；右下角悬浮 AI 按钮。
 - **文章**：本地搜索（标题、摘要、标签、正文，大小写不敏感）、分类（全部 / 技术 / 旅行）、标签、清除全部筛选、
   每页 8 篇的分页（9 篇 → 2 页）；无结果时提示并可一键清除全部筛选。
-- **文章详情**：封面、分类/日期/阅读分钟、标题、摘要、标签、正文、AI 助手按钮；正文照 Flutter 的纯段落版式。
+- **文章详情**：封面、分类/日期/阅读分钟、标题、摘要、标签、正文、AI 助手按钮；正文不再只显示纯段落：
+  自写 `ArticleMarkdown` 渲染标题 / 段落 / 行内代码 / 引用 / 列表 / 有序无序嵌套 / 分割线 / 图片 / 图注 / 代码块 / 表格。
+  - 标题与段落字号、行高、字距、上下边距按 Web `article.scss`；h2 有底边线。
+  - 图片读取构建期写入的原始宽高，外层 View 用 `aspectRatio` 保比例（`object-fit: cover` 同 Web），1px 细边、图注 14px 次要色。
+  - 代码块：构建期用 **Shiki 4.5.0** 生成 `github-light` / `github-dark` 双主题 token，App 按主题取色；左 3px 蓝条、浅底、横向滚动，不在手机里打包 Shiki/WASM。
+  - 表格：1px 完整网格线、表头灰底、斑马纹、单元格 nowrap、横向滚动；短表按自然宽度（不拉伸），列宽按 Web 430px 实测校准。
 - **评论**：和 Web / Flutter 共用同一套 GitHub 登录评论；评论列表公开可读（实测未登录也能看到已有评论）；
   未登录时评论区提示「评论需要先登录」并提供登录入口；登录后可发评论、删自己的评论（乐观更新、失败回滚、删除前确认）；
   列表加载失败可重试；相对时间。
@@ -43,7 +49,8 @@
 | 状态 | Zustand | `^5.1.0` |
 | 本地存储 | AsyncStorage（主题偏好）、SecureStore（会话 Token） | 随 SDK 锁定 |
 | 网络与登录 | fetch 流式读取、expo-web-browser、expo-linking、expo-clipboard | 随 SDK 锁定 |
-| Markdown | `@ronradtke/react-native-markdown-display` + `prismjs` / `prism-react-renderer`（词法高亮） | `^9.0.3` / `^1.30.0` / `^2.4.1` |
+| AI Markdown | `@ronradtke/react-native-markdown-display` + `prismjs` / `prism-react-renderer`（词法高亮） | `^9.0.3` / `^1.30.0` / `^2.4.1` |
+| 文章正文 | 自写 `article-markdown.tsx` + 构建期 `shiki`（github-light / github-dark）；`image-size` 读原图尺寸 | `shiki 4.5.0`（dev） / `image-size ^2.3.0` |
 | 构建 | pnpm + Expo CLI + Gradle 9.4.1 + AGP（Expo 模板） | Node 24 / JDK 见验证文档 |
 
 版本是 `pnpm-lock.yaml` 锁定的实际解析值（2026-12-20 验证）。界面图标用 `@expo/vector-icons`（Ionicons + AI 代码块里的
@@ -71,9 +78,10 @@ src/
     post-card.tsx         文章卡片（圆角卡片：封面在上、标题/摘要/标签在下，和 Flutter 同构）
     comment-section.tsx   登录态评论：加载/空/重试/评论列表/输入框/删除确认
     markdown.tsx          AI 回答的 Markdown 渲染 + 自定义代码块（语法着色/胶囊/复制图标，复制走 expo-clipboard）
+    article-markdown.tsx  文章正文（Web 同款标题/段落/图片/图注/引用/列表/代码/表格；按 Web article.scss 校准）
     ai-assistant-button.tsx 悬浮 AI 按钮
   data/
-    content.json          构建产物：9 篇文章 + 分类/标签计数 + 纯段落正文 + 块数组
+    content.json          构建产物：9 篇文章 + 分类/标签计数 + 搜索用纯段落 + 正文 AST（图片尺寸、Shiki 双主题 token、表格）
     content.ts            查询/筛选/分页/搜索/时间格式化（纯函数，可单测）
     site.ts               站点文案、首页题图/九宫格、项目数据
     images.ts             构建产物：路径 → 静态 require 的图片映射
@@ -82,13 +90,14 @@ src/
     auth.ts               GitHub 登录、深链换 token、/api/auth/me、退出、启动恢复
     comments.ts           /api/comments 客户端
     ai.ts                 AI 对话 zustand store（SSE 流式、停止、清空、重试）
+    article-layout.ts     正文间距（CSS margin 折叠）与表格列宽估算（按 Web 430px 实测校准）
     sse.ts                SSE 解析器 + 行切分 + 流式 UTF-8 解码（纯函数，可单测）
     format.ts             相对时间
   theme/
     tokens.ts             浅/深两套配色、字号/行高/字重（与 Flutter theme.dart 对齐）+ withAlpha
     theme.ts              三态主题 store（AsyncStorage 键 `ui.theme_mode`）
 scripts/
-  build-content.mjs       Markdown → JSON；选图片档位；生成 images.ts
+  build-content.mjs       Markdown → JSON；选图片档位；Shiki 双主题 token；图片原尺寸；生成 images.ts
   serve-preview.mjs       本地预览静态包（SPA 回落，默认端口 4174，可用 PORT 覆盖）
   make-icons.py           生成 React Native 原子图标（图标重画时用，需 Pillow）
 tests/                    纯逻辑单测（tsx + node:test）
@@ -99,7 +108,7 @@ docs/                     预览截图与验证记录
 
 ```bash
 pnpm install
-pnpm test                # 16 个纯逻辑单测（含语法高亮）
+pnpm test                # 20 个纯逻辑单测（含 AI/正文语法高亮、正文间距与表格列宽）
 pnpm exec tsc --noEmit   # 类型检查
 pnpm exec expo lint      # Lint
 ```
@@ -128,7 +137,7 @@ pnpm content
 `src/data/images.ts`、`assets/content/images/`）已随仓库提交，**运行 App 不需要这两个同级目录**；只有改文章后才需要重跑。
 
 - 封面按 Flutter 的 `COVER_BY_SLUG` 映射复制到 `assets/content/images/flutter/`；正文图取 `-1200` 档。
-- 每篇的 `paragraphs` 是从 Markdown 派生的纯段落（和 Flutter 详情页一致），`blocks` 保留结构化内容备用。
+- 每篇的 `paragraphs` 是搜索索引用的纯文本；详情页渲染用 `blocks`（标题、段落、图片宽高、代码 token、表格等）。
 - 当前产物：9 篇文章 / 15 个标签 / 41 张图片（5.3 MB）。
 
 ### Android 构建
@@ -209,12 +218,20 @@ cd android
 
 ## 测试与验证
 
-- 单测：`pnpm test` → 16 项通过（内容包/分页/搜索筛选、SSE 解析、流式 UTF-8、相对时间、异常文案；
-  以及代码高亮的语言别名、TypeScript / bash 分词、浅深色 token 映射）。
+- 单测：`pnpm test` → 20 项通过（内容包/分页/搜索筛选、SSE 解析、流式 UTF-8、相对时间、异常文案；
+  以及 AI 代码高亮的语言别名、TypeScript / bash 分词、浅深色 token 映射）。
+- 文章正文对齐 Web 的单测（2026-12-20 新增）：`content.test.ts` 校验 10 张表格 / 23 张正文图 / 24 个代码块均来自构建期、
+  代码 token 拼回原文且带多色；`article-layout.test.ts` 校验海岸线图注/段间距（6px / 22px）和首篇文章三张表列宽与 Web 430px
+  实测（`[104,225,188]`、`[50,74,52]`、`[154,67,60]`）误差 ≤8px。
 - Web 预览走查：首页 / 文章 / 搜索筛选 / 分页 / 详情 / 评论登录提示 / 项目 / 关于 / 我的 / 深浅色 / AI 真实流式回答，
   截图在 `docs/`，清单与日期见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
 - 卡片式展示走查（2026-12-20 15:09–15:17）：Web 430×932 深 / 浅两套主题、九宫格 3×3、文章搜索/分类/分页、评论公开读取与登录提示均正常；
   截图以 `docs/preview-card-*.png` 命名，旧列表式截图已替换。按用户要求没有重跑 Android 模拟器；原生卡片效果待真机/后续验收。
+- 文章正文对齐 Web（2026-12-20 17:10–17:20，Web 预览 430×932，浅 / 深两色）：9 篇文章路由全部加载正常；
+  首屏文章三张表实测列宽 `[107,224,187]`、`[52,76,52]`、`[160,69,63]`（对应 Web `[104,225,188]`、`[50,74,52]`、`[154,67,60]`），
+  短表不拉伸（约 180px vs Web 176px）、宽表可横向滚动，网格线与斑马纹正常；海岸线正文图由错误的高图修正为
+  `358×238`、`358×268`、`358×538`… 与原始比例一致，图注与上下段落间距 6px / 22px。截图以 `docs/preview-article-*.png` 开头，
+  含 Web 对照的 `preview-article-web-*.png`。
 - AI 代码块对齐 Flutter（2026-12-20 14:15 复验）：真实让 AI 输出 TypeScript 函数，浅 / 深色主题下都有
   `typescript` 语言胶囊（终端图标）、圆形复制按钮、`val_highlight` 语法颜色；点复制按钮 aria-label 变「已复制」，
   2 秒后复位（`preview-ai-highlight.png`、`preview-ai-highlight-light.png`、`preview-ai-copied.png`）。
