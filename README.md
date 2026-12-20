@@ -9,11 +9,13 @@
 
 | 首页（深色） | 文章列表 | 我的（浅色） |
 | --- | --- | --- |
-| ![首页](docs/preview-home.png) | ![文章](docs/preview-articles.png) | ![我的](docs/preview-mine-light.png) |
+| ![首页](docs/preview-card-home.png) | ![文章](docs/preview-card-articles.png) | ![我的](docs/preview-card-mine-light.png) |
 
 ## 功能
 
 - **五个 Tab**：首页 / 文章 / 项目 / 关于 / 我的，对应 Web 端主导航；版式照 Flutter 手机端。
+- **卡片式展示（2026-12-20 本轮 RN 视觉更新）**：暖白 / 深灰大圆角卡片（22px）、细边与轻投影、胶囊标签、暖棕强调条；
+  只改 React Native 端的展示风格，其他端、数据、接口、功能和文字内容不变。
 - **首页**：大标语 → 海岸题图 → 「最近写的」8 篇 → 「做过的项目」→ 「风景图片」九宫格；右下角悬浮 AI 按钮。
 - **文章**：本地搜索（标题、摘要、标签、正文，大小写不敏感）、分类（全部 / 技术 / 旅行）、标签、清除全部筛选、
   每页 8 篇的分页（9 篇 → 2 页）；无结果时提示并可一键清除全部筛选。
@@ -64,9 +66,9 @@ src/
     ai.tsx                AI 助手全屏页
     auth.tsx              登录回跳中转页（com.rongon.blog.rn://auth）
   components/
-    ui.tsx                Page（安全区 + 860 宽度上限）/ AppBar / Rule / SectionHeader / AppButton / Avatar
+    ui.tsx                Page（安全区 + 860 宽度上限）/ Card / Rule / SectionHeader / AppBar / AppButton / Avatar
     cover.tsx             expo-image 封面（自动按 cover/contain 取档位）
-    post-card.tsx         文章卡片（左文右图，和 Flutter 同构）
+    post-card.tsx         文章卡片（圆角卡片：封面在上、标题/摘要/标签在下，和 Flutter 同构）
     comment-section.tsx   登录态评论：加载/空/重试/评论列表/输入框/删除确认
     markdown.tsx          AI 回答的 Markdown 渲染 + 自定义代码块（语法着色/胶囊/复制图标，复制走 expo-clipboard）
     ai-assistant-button.tsx 悬浮 AI 按钮
@@ -87,7 +89,7 @@ src/
     theme.ts              三态主题 store（AsyncStorage 键 `ui.theme_mode`）
 scripts/
   build-content.mjs       Markdown → JSON；选图片档位；生成 images.ts
-  serve-preview.mjs       本地预览静态包（SPA 回落，端口 4174）
+  serve-preview.mjs       本地预览静态包（SPA 回落，默认端口 4174，可用 PORT 覆盖）
   make-icons.py           生成 React Native 原子图标（图标重画时用，需 Pillow）
 tests/                    纯逻辑单测（tsx + node:test）
 docs/                     预览截图与验证记录
@@ -150,6 +152,8 @@ cd android
   解压到 `D:\Gradle\jdks\jdk-17.0.21.1+2`，构建时加
   `-Dorg.gradle.java.installations.paths=D:\Gradle\jdks\jdk-17.0.21.1+2 -Dorg.gradle.java.installations.auto-download=false`。
   完整环境变量见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+  **PowerShell 里传这两个 `-D...` 参数必须分别加引号**（如 `'-Dorg.gradle.java.installations.paths=...'`），
+  否则会被拆成 `-Dorg .gradle...`，Gradle 当作无效参数并回退成自动下载 JDK17（实测卡在 0 字节）；cmd 批处理里没有这个问题。
 - Gradle 发行包直连很慢，本地用了华为云镜像下载的**官方同校验和** `gradle-9.4.1-bin.zip`（SHA-256 校验通过）。
 - **Android 编译要用 CMake 3.31.6**：AGP 默认的 CMake 3.22.1 自带 Ninja 1.10.2，在 Windows 上遇到
   `node_modules/.pnpm/...` 超过 260 字符的路径会卡在 `manifest 'build.ninja' still dirty / Re-running CMake`
@@ -209,6 +213,8 @@ cd android
   以及代码高亮的语言别名、TypeScript / bash 分词、浅深色 token 映射）。
 - Web 预览走查：首页 / 文章 / 搜索筛选 / 分页 / 详情 / 评论登录提示 / 项目 / 关于 / 我的 / 深浅色 / AI 真实流式回答，
   截图在 `docs/`，清单与日期见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+- 卡片式展示走查（2026-12-20 15:09–15:17）：Web 430×932 深 / 浅两套主题、九宫格 3×3、文章搜索/分类/分页、评论公开读取与登录提示均正常；
+  截图以 `docs/preview-card-*.png` 命名，旧列表式截图已替换。按用户要求没有重跑 Android 模拟器；原生卡片效果待真机/后续验收。
 - AI 代码块对齐 Flutter（2026-12-20 14:15 复验）：真实让 AI 输出 TypeScript 函数，浅 / 深色主题下都有
   `typescript` 语言胶囊（终端图标）、圆形复制按钮、`val_highlight` 语法颜色；点复制按钮 aria-label 变「已复制」，
   2 秒后复位（`preview-ai-highlight.png`、`preview-ai-highlight-light.png`、`preview-ai-copied.png`）。

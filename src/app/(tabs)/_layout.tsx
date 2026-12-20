@@ -46,8 +46,8 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.muted,
         tabBarStyle: {
-          backgroundColor: colors.paper,
-          borderTopColor: colors.rule,
+          backgroundColor: colors.card,
+          borderTopColor: colors.cardBorder,
           borderTopWidth: StyleSheet.hairlineWidth,
           elevation: 0,
           shadowOpacity: 0,
@@ -68,35 +68,35 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: '首页',
-          tabBarIcon: makeTabIcon('home', 'home-outline', colors.paperAlt),
+          tabBarIcon: makeTabIcon('home', 'home-outline', colors.tagBg),
         }}
       />
       <Tabs.Screen
         name="articles"
         options={{
           title: '文章',
-          tabBarIcon: makeTabIcon('reader', 'reader-outline', colors.paperAlt),
+          tabBarIcon: makeTabIcon('reader', 'reader-outline', colors.tagBg),
         }}
       />
       <Tabs.Screen
         name="projects"
         options={{
           title: '项目',
-          tabBarIcon: makeTabIcon('folder-open', 'folder-open-outline', colors.paperAlt),
+          tabBarIcon: makeTabIcon('folder-open', 'folder-open-outline', colors.tagBg),
         }}
       />
       <Tabs.Screen
         name="about"
         options={{
           title: '关于',
-          tabBarIcon: makeTabIcon('information-circle', 'information-circle-outline', colors.paperAlt),
+          tabBarIcon: makeTabIcon('information-circle', 'information-circle-outline', colors.tagBg),
         }}
       />
       <Tabs.Screen
         name="mine"
         options={{
           title: '我的',
-          tabBarIcon: makeTabIcon('person', 'person-outline', colors.paperAlt),
+          tabBarIcon: makeTabIcon('person', 'person-outline', colors.tagBg),
         }}
       />
     </Tabs>

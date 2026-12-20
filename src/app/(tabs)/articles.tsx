@@ -1,6 +1,6 @@
 /**
  * 文章列表：搜索（300ms 防抖）+ 分类 + 标签 + 分页（每页 8 篇）。
- * 交互与筛选规则照 Flutter 已验收版：分类/标签/搜索任一变化都回到第 1 页。
+ * 交互与筛选规则照 Flutter 已验收版；展示层改为圆角卡片风格，文案与行为不变。
  */
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef, useState } from 'react';
@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { PostCard } from '@/components/post-card';
 import { AiAssistantButton } from '@/components/ai-assistant-button';
-import { Page, Rule } from '@/components/ui';
+import { Card, Page } from '@/components/ui';
 import {
   CATEGORY_FILTERS,
   emptyQuery,
@@ -93,8 +93,8 @@ export default function ArticlesScreen() {
         style={[
           styles.search,
           {
-            backgroundColor: colors.paperAlt,
-            borderColor: focused ? colors.accent : colors.rule,
+            backgroundColor: colors.card,
+            borderColor: focused ? colors.accentWarm : colors.cardBorder,
             borderWidth: focused ? 1.4 : 1,
           },
         ]}>
@@ -110,7 +110,7 @@ export default function ArticlesScreen() {
           }}
           placeholder="搜标题、摘要或标签…"
           placeholderTextColor={colors.muted}
-          selectionColor={colors.accent}
+          selectionColor={colors.accentWarm}
           returnKeyType="search"
           autoCorrect={false}
           autoCapitalize="none"
@@ -140,7 +140,10 @@ export default function ArticlesScreen() {
               onPress={() => selectCategory(category.slug)}
               style={[
                 styles.chip,
-                { backgroundColor: selected ? colors.ink : colors.paperAlt, borderColor: colors.rule },
+                {
+                  backgroundColor: selected ? colors.ink : colors.card,
+                  borderColor: selected ? colors.ink : colors.cardBorder,
+                },
               ]}>
               <Text
                 style={[
@@ -171,12 +174,15 @@ export default function ArticlesScreen() {
                 style={[
                   styles.chip,
                   styles.tagChip,
-                  { backgroundColor: selected ? colors.ink : colors.paperAlt, borderColor: colors.rule },
+                  {
+                    backgroundColor: selected ? colors.ink : colors.tagBg,
+                    borderColor: selected ? colors.ink : colors.tagBg,
+                  },
                 ]}>
                 <Text
                   style={[
                     type.labelSmall,
-                    { color: selected ? colors.paper : colors.muted },
+                    { color: selected ? colors.paper : colors.tagInk },
                   ]}>
                   {tag.name} {tag.postCount}
                 </Text>
@@ -195,7 +201,7 @@ export default function ArticlesScreen() {
           <Text style={[type.labelSmall, { color: colors.muted }]}>{`共 ${data.total} 篇`}</Text>
           {hasFilter(query) ? (
             <Pressable onPress={clearAll} hitSlop={8} accessibilityRole="button">
-              <Text style={[type.labelMedium, styles.clearAll, { color: colors.accent }]}>
+              <Text style={[type.labelMedium, styles.clearAll, { color: colors.accentWarm }]}>
                 清除全部筛选
               </Text>
             </Pressable>
@@ -203,23 +209,21 @@ export default function ArticlesScreen() {
         </View>
 
         {data.items.length === 0 ? (
-          <View style={styles.empty}>
+          <Card style={styles.empty}>
             <Text style={[type.bodyMedium, styles.emptyText, { color: colors.muted }]}>
               没有匹配的文章。试试 清除全部筛选。
             </Text>
-          </View>
+          </Card>
         ) : (
-          data.items.map((post, index) => (
-            <View key={post.slug}>
-              {index > 0 ? <Rule style={{ backgroundColor: colors.rule }} /> : null}
-              <PostCard post={post} />
-            </View>
-          ))
+          <View style={styles.cardList}>
+            {data.items.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </View>
         )}
 
         {data.pageCount > 1 ? (
-          <View style={styles.paginationWrap}>
-            <Rule style={{ backgroundColor: colors.rule }} />
+          <Card padded={false} style={styles.paginationWrap}>
             <View style={styles.pagination}>
               <Pressable
                 onPress={() => setPage(currentPage - 1)}
@@ -262,7 +266,7 @@ export default function ArticlesScreen() {
                 <Ionicons name="chevron-forward" size={20} color={colors.ink} />
               </Pressable>
             </View>
-          </View>
+          </Card>
         ) : null}
       </ScrollView>
       <AiAssistantButton />
@@ -271,28 +275,28 @@ export default function ArticlesScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { paddingHorizontal: 20, paddingTop: 18 },
+  header: { paddingHorizontal: 18, paddingTop: 18 },
   subtitle: { marginTop: 4 },
   search: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginHorizontal: 20,
-    marginTop: 12,
-    borderRadius: 2,
-    minHeight: 44,
+    marginHorizontal: 16,
+    marginTop: 14,
+    borderRadius: 16,
+    minHeight: 48,
   },
-  searchIcon: { marginLeft: 12 },
+  searchIcon: { marginLeft: 14 },
   searchInput: {
     flex: 1,
     fontFamily: FONT,
     fontSize: 15,
     lineHeight: 20,
-    paddingVertical: 9,
+    paddingVertical: 11,
     paddingHorizontal: 8,
   },
   searchClear: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -300,13 +304,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
-    paddingHorizontal: 20,
-    marginTop: 10,
+    paddingHorizontal: 16,
+    marginTop: 12,
   },
   chip: {
-    minHeight: 32,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
+    minHeight: 34,
+    paddingHorizontal: 14,
+    paddingVertical: 6,
     borderRadius: 999,
     borderWidth: 1,
     alignItems: 'center',
@@ -314,43 +318,45 @@ const styles = StyleSheet.create({
   },
   categoryText: {
     fontFamily: FONT,
-    fontSize: 12,
-    lineHeight: 16,
-    fontWeight: '400',
+    fontSize: 12.5,
+    lineHeight: 17,
+    fontWeight: '500',
   },
-  tagsRow: { marginTop: 8 },
-  tagsContent: { paddingHorizontal: 20, gap: 8 },
-  tagChip: { paddingHorizontal: 10 },
-  list: { flex: 1, marginTop: 12 },
-  listContent: { paddingHorizontal: 20, paddingBottom: 28 },
+  tagsRow: { marginTop: 10 },
+  tagsContent: { paddingHorizontal: 16, gap: 8 },
+  tagChip: { paddingHorizontal: 12 },
+  list: { flex: 1, marginTop: 10 },
+  listContent: { paddingHorizontal: 16, paddingBottom: 28 },
   countRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     minHeight: 32,
+    paddingHorizontal: 2,
   },
-  clearAll: { fontWeight: '500' },
-  empty: { paddingVertical: 48, alignItems: 'center' },
+  clearAll: { fontWeight: '600' },
+  empty: { paddingVertical: 36, marginTop: 4, alignItems: 'center' },
   emptyText: { textAlign: 'center' },
-  paginationWrap: { marginTop: 20 },
+  cardList: { marginTop: 4, gap: 14 },
+  paginationWrap: { marginTop: 16, paddingVertical: 6 },
   pagination: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 8,
+    marginTop: 0,
   },
   pageArrow: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },
   pageNumber: {
-    width: 30,
-    height: 30,
-    borderRadius: 3,
+    width: 34,
+    height: 34,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 2,
+    marginHorizontal: 3,
   },
 });

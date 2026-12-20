@@ -1,7 +1,7 @@
-/** 关于页：四段文案与 Flutter 端一致。 */
+/** 关于页：四段文案与已验收版一致；每段装进独立卡片，文案本身未改。 */
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AiAssistantButton } from '@/components/ai-assistant-button';
-import { Page, Rule, SectionHeader } from '@/components/ui';
+import { Card, Page, SectionHeader } from '@/components/ui';
 import { aboutSections, contactNote } from '@/data/site';
 import { useBlogTheme } from '@/theme/theme';
 import { type } from '@/theme/tokens';
@@ -20,7 +20,7 @@ export default function AboutScreen() {
         </Text>
 
         {aboutSections.map((section) => (
-          <View key={section.title}>
+          <Card key={section.title} style={styles.sectionCard}>
             <SectionHeader title={section.title} />
             {section.paragraphs.map((paragraph) => (
               <Text
@@ -32,22 +32,21 @@ export default function AboutScreen() {
             {section.bullets.map((bullet) => (
               <View key={bullet} style={styles.bulletRow}>
                 <View
-                  style={[styles.bulletDot, { backgroundColor: colors.muted }]}
+                  style={[styles.bulletDot, { backgroundColor: colors.accentWarm }]}
                 />
                 <Text style={[type.bodyMedium, styles.bulletText, { color: colors.ink }]}>
                   {bullet}
                 </Text>
               </View>
             ))}
-          </View>
+          </Card>
         ))}
 
-        <View style={styles.footer}>
-          <Rule />
+        <Card style={styles.footer}>
           <Text style={[type.labelSmall, styles.note, { color: colors.muted }]}>
             {contactNote}
           </Text>
-        </View>
+        </Card>
       </ScrollView>
       <AiAssistantButton />
     </Page>
@@ -55,12 +54,13 @@ export default function AboutScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 40 },
+  content: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 40 },
   subtitle: { marginTop: 6 },
+  sectionCard: { marginTop: 14 },
   paragraph: { marginBottom: 10 },
-  bulletRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 7 },
-  bulletDot: { width: 4, height: 4, marginTop: 9, marginRight: 8 },
-  bulletText: { flex: 1, lineHeight: 22.4 },
-  footer: { marginTop: 12 },
-  note: { marginTop: 12 },
+  bulletRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 8 },
+  bulletDot: { width: 5, height: 5, borderRadius: 3, marginTop: 9, marginRight: 10 },
+  bulletText: { flex: 1, lineHeight: 23 },
+  footer: { marginTop: 14, padding: 16 },
+  note: { lineHeight: 19 },
 });

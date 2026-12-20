@@ -115,8 +115,8 @@ export function CommentSection({ postSlug }: { postSlug: string }) {
             style={[
               styles.inputBox,
               {
-                backgroundColor: colors.paperAlt,
-                borderColor: focused ? colors.accent : colors.rule,
+                backgroundColor: colors.cardSoft,
+                borderColor: focused ? colors.accentWarm : colors.cardBorder,
                 borderWidth: focused ? 1.4 : 1,
               },
             ]}>
@@ -155,7 +155,11 @@ export function CommentSection({ postSlug }: { postSlug: string }) {
           </View>
         </View>
       ) : (
-        <View style={styles.loginBox}>
+        <View
+          style={[
+            styles.loginBox,
+            { backgroundColor: colors.cardSoft, borderColor: colors.cardBorder },
+          ]}>
           <Text style={[type.labelSmall, { color: colors.muted }]}>评论需要先登录。</Text>
           <View style={styles.loginButton}>
             <AppButton
@@ -203,11 +207,16 @@ export function CommentSection({ postSlug }: { postSlug: string }) {
             const canDelete =
               user !== null && !comment.pending && comment.authorId === user.id;
             return (
-              <View key={comment.id} style={styles.comment}>
+              <View
+                key={comment.id}
+                style={[
+                  styles.comment,
+                  { backgroundColor: colors.cardSoft, borderColor: colors.cardBorder },
+                ]}>
                 <View style={styles.commentHead}>
                   <Text
                     numberOfLines={1}
-                    style={[type.labelSmall, styles.author, { color: colors.accent }]}>
+                    style={[type.labelSmall, styles.author, { color: colors.accentWarm }]}>
                     {comment.authorName}
                   </Text>
                   <Text style={[type.labelSmall, styles.time, { color: colors.muted }]}>
@@ -220,13 +229,13 @@ export function CommentSection({ postSlug }: { postSlug: string }) {
                       accessibilityLabel="删除这条评论"
                       hitSlop={8}
                       style={({ pressed }) => [styles.deleteButton, pressed && { opacity: 0.6 }]}>
-                      <Text style={[type.labelSmall, styles.deleteText, { color: colors.accent }]}>
+                      <Text style={[type.labelSmall, styles.deleteText, { color: colors.accentWarm }]}>
                         删除
                       </Text>
                     </Pressable>
                   ) : null}
                 </View>
-                <Text style={[type.bodySmall, styles.body, { color: colors.muted }]}>
+                <Text style={[type.bodySmall, styles.body, { color: colors.ink }]}>
                   {comment.body}
                 </Text>
               </View>
@@ -242,7 +251,11 @@ export function CommentSection({ postSlug }: { postSlug: string }) {
         statusBarTranslucent
         onRequestClose={() => setPendingDelete(null)}>
         <View style={styles.dialogBackdrop}>
-          <View style={[styles.dialog, { backgroundColor: colors.paper }]}>
+          <View
+            style={[
+              styles.dialog,
+              { backgroundColor: colors.card, borderColor: colors.cardBorder },
+            ]}>
             <Text style={[type.titleLarge, { color: colors.ink }]}>确认删除</Text>
             <Text style={[type.bodyMedium, styles.dialogBody, { color: colors.muted }]}>
               删掉这条评论？删了就找不回来了。
@@ -267,12 +280,12 @@ const styles = StyleSheet.create({
   count: { marginLeft: 8 },
   composer: { marginTop: 10 },
   bold: { fontWeight: '700' },
-  inputBox: { marginTop: 8, borderRadius: 2 },
+  inputBox: { marginTop: 8, borderRadius: 16 },
   input: {
-    minHeight: 96,
-    paddingHorizontal: 12,
-    paddingTop: 10,
-    paddingBottom: 10,
+    minHeight: 104,
+    paddingHorizontal: 14,
+    paddingTop: 12,
+    paddingBottom: 12,
     fontFamily: FONT,
     fontSize: 14,
     lineHeight: 22,
@@ -280,19 +293,19 @@ const styles = StyleSheet.create({
   counterRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 },
   errorText: { flex: 1, marginRight: 8 },
   submitRow: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 4 },
-  loginBox: { marginTop: 10 },
-  loginButton: { marginTop: 8, flexDirection: 'row' },
-  notice: { marginTop: 6 },
+  loginBox: { marginTop: 12, borderRadius: 16, borderWidth: 1, padding: 14 },
+  loginButton: { marginTop: 10, flexDirection: 'row' },
+  notice: { marginTop: 8 },
   list: { marginTop: 18 },
   actionError: { marginBottom: 10 },
   retry: { marginTop: 6, flexDirection: 'row' },
-  comment: { marginBottom: 12 },
+  comment: { marginBottom: 10, borderRadius: 16, borderWidth: 1, padding: 14 },
   commentHead: { flexDirection: 'row', alignItems: 'center' },
   author: { fontWeight: '600', flexShrink: 1 },
   time: { marginLeft: 6 },
   deleteButton: { marginLeft: 'auto', paddingLeft: 12, paddingVertical: 4 },
   deleteText: { fontWeight: '600' },
-  body: { marginTop: 4, lineHeight: 19.2 },
+  body: { marginTop: 6, lineHeight: 20 },
   dialogBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.45)',
@@ -300,7 +313,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
   },
-  dialog: { width: '100%', maxWidth: 340, borderRadius: 24, padding: 24 },
+  dialog: {
+    width: '100%',
+    maxWidth: 340,
+    borderRadius: 24,
+    borderWidth: 1,
+    padding: 24,
+  },
   dialogBody: { marginTop: 12 },
   dialogActions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 22, gap: 4 },
 });

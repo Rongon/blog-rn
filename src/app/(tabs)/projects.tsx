@@ -1,15 +1,15 @@
-/** 项目页：列表 + 详情。目前只有一个项目，列表先立好，后面加了直接往里放。 */
+/** 项目页：列表 + 详情。卡片式展示；文案、数据与入口保持不变。 */
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { AiAssistantButton } from '@/components/ai-assistant-button';
-import { Page, SectionHeader } from '@/components/ui';
+import { Page } from '@/components/ui';
 import { projects } from '@/data/site';
 import { useBlogTheme } from '@/theme/theme';
-import { type } from '@/theme/tokens';
+import { cardShadow, type } from '@/theme/tokens';
 
 export default function ProjectsScreen() {
   const router = useRouter();
-  const { colors } = useBlogTheme();
+  const { colors, scheme } = useBlogTheme();
 
   return (
     <Page>
@@ -25,9 +25,18 @@ export default function ProjectsScreen() {
             key={project.slug}
             accessibilityRole="button"
             onPress={() => router.push(`/project/${project.slug}`)}
-            style={({ pressed }) => ({ opacity: pressed ? 0.72 : 1 })}>
-            <SectionHeader title={project.title} />
-            <Text style={[type.labelSmall, { color: colors.accent }]}>{project.meta}</Text>
+            style={({ pressed }) => [
+              styles.projectCard,
+              { backgroundColor: colors.card, borderColor: colors.cardBorder },
+              cardShadow(scheme),
+              pressed && { opacity: 0.82 },
+            ]}>
+            <View style={[styles.metaPill, { backgroundColor: colors.tagBg }]}>
+              <Text style={[type.labelSmall, { color: colors.tagInk }]}>{project.meta}</Text>
+            </View>
+            <Text style={[type.titleLarge, styles.title, { color: colors.ink }]}>
+              {project.title}
+            </Text>
             <Text style={[type.bodyMedium, styles.description, { color: colors.ink }]}>
               {project.description}
             </Text>
@@ -35,15 +44,12 @@ export default function ProjectsScreen() {
               {project.stack.map((tech) => (
                 <View
                   key={tech}
-                  style={[
-                    styles.chip,
-                    { backgroundColor: colors.paperAlt, borderColor: colors.rule },
-                  ]}>
-                  <Text style={[type.labelSmall, { color: colors.muted }]}>{tech}</Text>
+                  style={[styles.chip, { backgroundColor: colors.tagBg }]}>
+                  <Text style={[type.labelSmall, { color: colors.tagInk }]}>{tech}</Text>
                 </View>
               ))}
             </View>
-            <Text style={[type.labelSmall, styles.detailLink, { color: colors.accent }]}>
+            <Text style={[type.labelSmall, styles.detailLink, { color: colors.accentWarm }]}>
               看细节 →
             </Text>
           </Pressable>
@@ -55,14 +61,13 @@ export default function ProjectsScreen() {
 }
 
 const styles = StyleSheet.create({
-  content: { paddingHorizontal: 20, paddingTop: 24, paddingBottom: 40 },
+  content: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 40 },
   subtitle: { marginTop: 6 },
-  description: { marginTop: 10 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
-  chip: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderWidth: StyleSheet.hairlineWidth,
-  },
-  detailLink: { marginTop: 12 },
+  projectCard: { marginTop: 18, borderRadius: 22, borderWidth: 1, padding: 20 },
+  metaPill: { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
+  title: { marginTop: 10 },
+  description: { marginTop: 10, lineHeight: 24 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  chip: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 },
+  detailLink: { marginTop: 14, fontWeight: '600' },
 });

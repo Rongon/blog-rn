@@ -1,4 +1,4 @@
-import type { TextStyle } from 'react-native';
+import type { TextStyle, ViewStyle } from 'react-native';
 
 /**
  * 报纸风配色：纸色底、墨色字、一条细线做分隔，不要渐变和阴影。
@@ -15,6 +15,13 @@ export interface BlogColors {
   rule: string;
   accent: string;
   error: string;
+  /** 卡片式展示层新增的语义色；原有 paper/ink 等仍与 AI 页共用，不改动。 */
+  card: string;
+  cardSoft: string;
+  cardBorder: string;
+  accentWarm: string;
+  tagBg: string;
+  tagInk: string;
 }
 
 export const lightColors: BlogColors = {
@@ -25,6 +32,12 @@ export const lightColors: BlogColors = {
   rule: '#D5CEBE',
   accent: '#1F3A5F',
   error: '#BA1A1A',
+  card: '#FFFDF8',
+  cardSoft: '#F7F1E7',
+  cardBorder: '#E7DDCC',
+  accentWarm: '#9E4A30',
+  tagBg: '#E8EEF4',
+  tagInk: '#2C4A62',
 };
 
 export const darkColors: BlogColors = {
@@ -35,10 +48,35 @@ export const darkColors: BlogColors = {
   rule: '#34353D',
   accent: '#9DB9DA',
   error: '#FFB4AB',
+  card: '#22232B',
+  cardSoft: '#1B1C22',
+  cardBorder: '#343640',
+  accentWarm: '#E6A886',
+  tagBg: '#26323E',
+  tagInk: '#B7CEE2',
 };
 
 export const colorsFor = (scheme: ThemeScheme): BlogColors =>
   scheme === 'dark' ? darkColors : lightColors;
+
+/** 卡片统一的轻投影。浅色用暖棕投影，深色降低存在感；只用系统属性，不增加依赖。 */
+export function cardShadow(scheme: ThemeScheme): ViewStyle {
+  return scheme === 'dark'
+    ? {
+        shadowColor: '#000000',
+        shadowOpacity: 0.28,
+        shadowRadius: 12,
+        shadowOffset: { width: 0, height: 4 },
+        elevation: 2,
+      }
+    : {
+        shadowColor: '#4A3420',
+        shadowOpacity: 0.08,
+        shadowRadius: 14,
+        shadowOffset: { width: 0, height: 5 },
+        elevation: 2,
+      };
+}
 
 /** Flutter 的 withValues(alpha:) 等价物：#RRGGBB + 透明度 → #RRGGBBAA。 */
 export function withAlpha(hex: string, alpha: number): string {
@@ -70,4 +108,4 @@ export const type = {
 } satisfies Record<string, TextStyle>;
 
 /** 文案里的 1px 细线 / 圆角统一取值。 */
-export const radius = { chip: 2, pill: 999 } as const;
+export const radius = { chip: 2, pill: 999, card: 22, media: 16 } as const;
