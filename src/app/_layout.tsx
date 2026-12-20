@@ -19,6 +19,7 @@ export default function RootLayout() {
   const hydrateTheme = useThemeStore((s) => s.hydrate);
   const [fontsLoaded, fontError] = useFonts({
     STSong: require('../../assets/fonts/STSong.ttf'),
+    JetBrainsMono: require('../../assets/fonts/JetBrainsMono-Regular.ttf'),
   });
 
   useEffect(() => {

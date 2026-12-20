@@ -1,9 +1,14 @@
 /**
- * AI 助手回答的 Markdown 渲染。
- * 视觉照 Flutter 端 GptMarkdown 的样式表（字号 14.5、行高 1.75、墨色字、纸色底），
- * 代码块单独自绘：细线边框 + 语言标签 +「复制代码」按钮（点击后两秒显示「已复制」），
- * 不沿用第三方默认的 prism 高亮配色。
+ * AI 助手回答的 Markdown 渲染（对齐 Flutter 端 gpt_markdown 1.4.2 + val_highlight 1.0.0）。
+ *
+ * - 正文：STSong 14.5 / 行高 1.75 / 墨色字；
+ * - 标题：h1–h6 = 32/28/24/22/16/14，字重 700，上下留白同 GptMarkdown 的 heading 样式；
+ * - 代码块：paper 底 + 1px rule 描边 + 圆角 3；头部左侧是表面色胶囊（终端图标 + 语言名），
+ *   右侧是 32×32 表面色圆形复制按钮（content-copy → check，显示 2 秒「已复制」）；
+ *   正文 JetBrainsMono 12.5，用 val_highlight 的浅/深两套 token 色（见 lib/syntax.ts）。
+ * - 第三方 markdown-display 默认的 FenceBlock 图标/配色/default code style 全部弃用。
  */
+import { MaterialIcons } from '@expo/vector-icons';
 import Markdown, {
   type MarkdownStyleMap,
   type RenderRules,
@@ -12,21 +17,26 @@ import * as Clipboard from 'expo-clipboard';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Linking,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import {
+  highlightCode,
+  normalizeLanguageName,
+  tokenStyle,
+  type HighlightedCode,
+} from '@/lib/syntax';
 import { useBlogTheme } from '@/theme/theme';
 import { FONT } from '@/theme/tokens';
 
-const MONO = Platform.select({
-  android: 'monospace',
-  ios: 'Menlo',
-  default: 'monospace',
-});
+/** Flutter 截图里代码块语言胶囊 / 复制按钮用 M3 的 surfaceContainerHighest（约 #E2E1EC / #35353E）。 */
+const CHIP_COLORS = {
+  light: { background: '#E2E1EC', foreground: '#46464F' },
+  dark: { background: '#35353E', foreground: '#C9C5D0' },
+} as const;
 
 function trimTrailingNewlines(code: string): string {
   return code.replace(/[\r\n]+$/, '');
@@ -37,10 +47,25 @@ function languageOf(node: { sourceInfo?: unknown }): string {
   return node.sourceInfo.trim().split(/\s+/)[0] ?? '';
 }
 
-function CodeBlock({ code, language }: { code: string; language: string }) {
-  const { colors } = useBlogTheme();
+function displayLanguage(language: string): string {
+  const name = language.trim();
+  return name.length === 0 ? 'Code' : name;
+}
+
+function CodeBlock({
+  code,
+  language,
+  highlight,
+}: {
+  code: string;
+  language: string;
+  highlight: boolean;
+}) {
+  const { colors, scheme } = useBlogTheme();
+  const chip = CHIP_COLORS[scheme];
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const busy = useRef(false);
 
   useEffect(
     () => () => {
@@ -49,17 +74,33 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
     [],
   );
 
+  // 语言名先按 Flutter 的别名表归一（python3→python、shellscript→bash 等）；
+  // 不认识的、text/plain、空字符串都不着色，保留原文（继承墨色）。
+  const highlighted = useMemo<HighlightedCode | null>(() => {
+    if (!highlight) return null;
+    const normalized = normalizeLanguageName(language);
+    if (!normalized) return null;
+    return highlightCode(code, normalized);
+  }, [code, highlight, language]);
+
   const copy = async () => {
+    // Flutter 端在「已复制」的两秒内忽略重复点击；这里同样加锁，避免连点把计时器打乱。
+    if (busy.current || copied) return;
+    busy.current = true;
     try {
       await Clipboard.setStringAsync(code);
     } catch {
       // 剪贴板不可用时不显示「已复制」，也不打断对话
       return;
+    } finally {
+      busy.current = false;
     }
     setCopied(true);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
+
+  const codeTextStyle = [styles.codeText, { color: colors.ink }];
 
   return (
     <View
@@ -68,27 +109,59 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
         { backgroundColor: colors.paper, borderColor: colors.rule },
       ]}>
       <View style={styles.codeHeader}>
-        <Text style={[styles.codeLanguage, { color: colors.muted }]} numberOfLines={1}>
-          {language}
-        </Text>
+        <View
+          style={[styles.langChip, { backgroundColor: chip.background }]}>
+          <MaterialIcons name="terminal" size={13} color={chip.foreground} />
+          <Text
+            numberOfLines={1}
+            style={[styles.codeLanguage, { color: colors.muted }]}>
+            {displayLanguage(language)}
+          </Text>
+        </View>
+        <View style={styles.headerSpace} />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="复制代码"
-          hitSlop={8}
+          accessibilityLabel={copied ? '已复制' : '复制代码'}
+          accessibilityHint="复制这段代码到剪贴板"
           onPress={() => void copy()}
-          style={({ pressed }) => [styles.copyButton, pressed && { opacity: 0.6 }]}>
-          <Text style={[styles.copyLabel, { color: colors.muted }]}>
-            {copied ? '已复制' : '复制代码'}
-          </Text>
+          style={({ pressed }) => [
+            styles.copyButton,
+            { backgroundColor: chip.background },
+            pressed && { opacity: 0.65 },
+          ]}>
+          <MaterialIcons
+            name={copied ? 'check' : 'content-copy'}
+            size={17}
+            color={chip.foreground}
+          />
         </Pressable>
       </View>
+
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={styles.codeScroll}>
-        <Text selectable style={[styles.codeText, { color: colors.ink }]}>
-          {code}
-        </Text>
+        style={styles.codeScroll}
+        contentContainerStyle={styles.codeScrollContent}>
+        {highlighted ? (
+          <Text selectable style={codeTextStyle}>
+            {highlighted.lines.map((line, lineIndex) => (
+              <Text key={lineIndex}>
+                {line.map((token, tokenIndex) => (
+                  <Text
+                    key={tokenIndex}
+                    style={tokenStyle(token.types, scheme)}>
+                    {token.content}
+                  </Text>
+                ))}
+                {lineIndex < highlighted.lines.length - 1 ? '\n' : null}
+              </Text>
+            ))}
+          </Text>
+        ) : (
+          <Text selectable style={codeTextStyle}>
+            {code}
+          </Text>
+        )}
       </ScrollView>
     </View>
   );
@@ -109,7 +182,13 @@ function handleLink(url: string): boolean {
   return false;
 }
 
-export function MarkdownContent({ content }: { content: string }) {
+export function MarkdownContent({
+  content,
+  streaming = false,
+}: {
+  content: string;
+  streaming?: boolean;
+}) {
   const { colors } = useBlogTheme();
 
   const rules = useMemo<RenderRules>(
@@ -119,6 +198,7 @@ export function MarkdownContent({ content }: { content: string }) {
           key={node.key}
           code={trimTrailingNewlines(String(node.content ?? ''))}
           language={languageOf(node)}
+          highlight={!streaming}
         />
       ),
       code_block: (node) => (
@@ -126,19 +206,23 @@ export function MarkdownContent({ content }: { content: string }) {
           key={node.key}
           code={trimTrailingNewlines(String(node.content ?? ''))}
           language=""
+          highlight={!streaming}
         />
       ),
     }),
-    [],
+    [streaming],
   );
 
   const style = useMemo<MarkdownStyleMap>(() => {
+    // GptMarkdown 的默认标题：h1–h4 取 Theme.of(context).textTheme 的 headlineLarge/Medium/Small、
+    // titleLarge（本 App 的 Material3 字号 32/28/24/22）；h5/h6 取 titleMedium/titleSmall 16/14。
+    // App 的 HeadingStyle 再统一成墨色 + 700 + 上下 padding 2，并关闭 h1/h2 分割线。
     const headingBase = {
       fontFamily: FONT,
       color: colors.ink,
       fontWeight: '700' as const,
-      marginTop: 4,
-      marginBottom: 2,
+      marginTop: 2,
+      marginBottom: 10,
     };
     return {
       body: {},
@@ -152,28 +236,29 @@ export function MarkdownContent({ content }: { content: string }) {
       strong: { fontWeight: '700' },
       em: { fontStyle: 'italic' },
       s: { textDecorationLine: 'line-through' },
-      link: { color: colors.accent, textDecorationLine: 'underline' },
+      link: { color: colors.accent },
       blockquote: {
         backgroundColor: colors.paper,
         borderColor: colors.accent,
         borderLeftWidth: 2,
         marginLeft: 0,
-        marginVertical: 2,
+        marginTop: 2,
+        marginBottom: 2,
         paddingHorizontal: 0,
         paddingLeft: 10,
         paddingRight: 0,
       },
-      heading1: { ...headingBase, fontSize: 24, lineHeight: 33 },
-      heading2: { ...headingBase, fontSize: 21, lineHeight: 29 },
-      heading3: { ...headingBase, fontSize: 19, lineHeight: 27 },
-      heading4: { ...headingBase, fontSize: 17, lineHeight: 25 },
+      heading1: { ...headingBase, fontSize: 32, lineHeight: 40 },
+      heading2: { ...headingBase, fontSize: 28, lineHeight: 36 },
+      heading3: { ...headingBase, fontSize: 24, lineHeight: 28.8 },
+      heading4: { ...headingBase, fontSize: 22, lineHeight: 27.5 },
       heading5: { ...headingBase, fontSize: 16, lineHeight: 24 },
-      heading6: { ...headingBase, fontSize: 15, lineHeight: 23 },
+      heading6: { ...headingBase, fontSize: 14, lineHeight: 20 },
       hr: { backgroundColor: colors.rule, height: 1, marginVertical: 8 },
       code_inline: {
         fontFamily: FONT,
-        fontSize: 13,
-        lineHeight: 22,
+        fontSize: 13.05,
+        lineHeight: 22.8,
         color: colors.ink,
         backgroundColor: colors.paper,
         borderColor: colors.rule,
@@ -182,8 +267,8 @@ export function MarkdownContent({ content }: { content: string }) {
         paddingHorizontal: 3,
         paddingVertical: 1,
       },
-      bullet_list: { marginVertical: 2 },
-      ordered_list: { marginVertical: 2 },
+      bullet_list: { marginTop: 2, marginBottom: 10 },
+      ordered_list: { marginTop: 2, marginBottom: 10 },
       bullet_list_icon: {
         fontFamily: FONT,
         color: colors.ink,
@@ -208,7 +293,11 @@ export function MarkdownContent({ content }: { content: string }) {
         borderRadius: 2,
         overflow: 'hidden',
       },
-      tr: { borderBottomColor: colors.rule, borderBottomWidth: 1, flexDirection: 'row' },
+      tr: {
+        borderBottomColor: colors.rule,
+        borderBottomWidth: 1,
+        flexDirection: 'row',
+      },
       th: {
         flex: 1,
         paddingHorizontal: 8,
@@ -236,35 +325,51 @@ const styles = StyleSheet.create({
   codeBlock: {
     borderWidth: 1,
     borderRadius: 3,
-    marginVertical: 2,
+    marginTop: 2,
+    marginBottom: 10,
     overflow: 'hidden',
   },
   codeHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     paddingLeft: 8,
     paddingRight: 4,
     paddingTop: 6,
-    minHeight: 26,
+  },
+  langChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 7,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    flexShrink: 1,
   },
   codeLanguage: {
     fontFamily: FONT,
     fontSize: 10.5,
+    lineHeight: 15,
     fontWeight: '600',
     letterSpacing: 0.3,
+    marginLeft: 5,
     flexShrink: 1,
   },
-  copyButton: { paddingHorizontal: 6, paddingVertical: 3 },
-  copyLabel: {
-    fontFamily: FONT,
-    fontSize: 11,
-    fontWeight: '500',
+  headerSpace: { flex: 1, minWidth: 8 },
+  copyButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  codeScroll: { paddingLeft: 12, paddingRight: 12, paddingBottom: 12, paddingTop: 2 },
+  codeScroll: { alignSelf: 'stretch' },
+  codeScrollContent: {
+    paddingLeft: 12,
+    paddingRight: 16,
+    paddingTop: 8,
+    paddingBottom: 12,
+  },
   codeText: {
-    fontFamily: MONO,
+    fontFamily: 'JetBrainsMono',
     fontSize: 12.5,
-    lineHeight: 19.5,
   },
 });

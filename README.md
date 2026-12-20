@@ -21,8 +21,9 @@
 - **评论**：和 Web / Flutter 共用同一套 GitHub 登录评论；评论列表公开可读（实测未登录也能看到已有评论）；
   未登录时评论区提示「评论需要先登录」并提供登录入口；登录后可发评论、删自己的评论（乐观更新、失败回滚、删除前确认）；
   列表加载失败可重试；相对时间。
-- **AI 助手**：全屏对话页，流式输出（SSE）→ Markdown 渲染（代码高亮 + 复制代码）、停止/发送、清空、错误行；
-  会话在内存里，退出再进来还在，App 重启清空。
+- **AI 助手**：全屏对话页，流式输出（SSE）→ Markdown 渲染（行内代码、标题、列表、引用、表格、链接）；
+  代码块按 Flutter 端 `code_field.dart` 的胶囊 / 图标 / 复制状态实现，语法配色逐项取 Flutter `val_highlight`
+  的浅 / 深两套色值，复制按钮用 `expo-clipboard`；支持停止/发送、清空、错误行；会话在内存里，退出再进来还在，App 重启清空。
 - **我的**：GitHub 登录/退出（系统浏览器 OAuth + 深链回跳）、三态深浅色（跟随系统 → 浅色 → 深色，持久化）、
   当前 API 地址、站点说明；AI 按钮。
 - **离线可读**：文章、封面、题图、九宫格全部随 App 打包；只有登录、评论、AI 需要网络。
@@ -40,18 +41,18 @@
 | 状态 | Zustand | `^5.1.0` |
 | 本地存储 | AsyncStorage（主题偏好）、SecureStore（会话 Token） | 随 SDK 锁定 |
 | 网络与登录 | fetch 流式读取、expo-web-browser、expo-linking、expo-clipboard | 随 SDK 锁定 |
-| Markdown | `@ronradtke/react-native-markdown-display` | `^9.0.3` |
+| Markdown | `@ronradtke/react-native-markdown-display` + `prismjs` / `prism-react-renderer`（词法高亮） | `^9.0.3` / `^1.30.0` / `^2.4.1` |
 | 构建 | pnpm + Expo CLI + Gradle 9.4.1 + AGP（Expo 模板） | Node 24 / JDK 见验证文档 |
 
-版本是 `pnpm-lock.yaml` 锁定的实际解析值（2026-12-19 验证）。界面图标只用 `@expo/vector-icons` 的 Ionicons
-（Expo 自带），没有额外引入其他图标包。
+版本是 `pnpm-lock.yaml` 锁定的实际解析值（2026-12-20 验证）。界面图标用 `@expo/vector-icons`（Ionicons + AI 代码块里的
+MaterialIcons），没有额外引入专门图标包；代码块等宽字体 `assets/fonts/JetBrainsMono-Regular.ttf` 取自 Flutter 的 `gpt_markdown` 1.4.2。
 
 ## 页面与目录
 
 ```
 src/
   app/
-    _layout.tsx           根布局：加载 STSong 字体、主题 hydrate、挂深链登录监听、Stack
+    _layout.tsx           根布局：加载 STSong / JetBrainsMono 字体、主题 hydrate、挂深链登录监听、Stack
     (tabs)/_layout.tsx    底部 5 Tab（JS Tabs，Web 预览与真机一致）
     (tabs)/index.tsx      首页
     (tabs)/articles.tsx   文章列表（搜索/筛选/分页）
@@ -67,7 +68,7 @@ src/
     cover.tsx             expo-image 封面（自动按 cover/contain 取档位）
     post-card.tsx         文章卡片（左文右图，和 Flutter 同构）
     comment-section.tsx   登录态评论：加载/空/重试/评论列表/输入框/删除确认
-    markdown.tsx          AI 回答的 Markdown 渲染 + 自定义代码块（复制按钮走 expo-clipboard）
+    markdown.tsx          AI 回答的 Markdown 渲染 + 自定义代码块（语法着色/胶囊/复制图标，复制走 expo-clipboard）
     ai-assistant-button.tsx 悬浮 AI 按钮
   data/
     content.json          构建产物：9 篇文章 + 分类/标签计数 + 纯段落正文 + 块数组
@@ -96,7 +97,7 @@ docs/                     预览截图与验证记录
 
 ```bash
 pnpm install
-pnpm test                # 12 个纯逻辑单测
+pnpm test                # 16 个纯逻辑单测（含语法高亮）
 pnpm exec tsc --noEmit   # 类型检查
 pnpm exec expo lint      # Lint
 ```
@@ -198,15 +199,19 @@ cd android
 | `url_launcher` 系统浏览器 + `app_links` 回跳 | `expo-web-browser.openAuthSessionAsync` + `expo-linking` 事件 + `auth.tsx` 中转页 |
 | `flutter_secure_storage` 存会话 | `expo-secure-store` |
 | `dio` + SSE 解析 | `expo/fetch` 流式读取 + 自写 `SseParser` / `Utf8StreamDecoder`（均带单测） |
-| `gpt_markdown` 渲染 AI 回答 | `@ronradtke/react-native-markdown-display` + 自定义代码块（与 Flutter 同样式，复制代码） |
+| `gpt_markdown` + `val_highlight` 渲染 AI 回答 | `@ronradtke/react-native-markdown-display` 渲染结构；`prismjs` 分词 + 自写 `syntax.ts` 套 `val_highlight` 1.0.0 的浅/深色；代码块 UI 照 `code_field.dart`（语言胶囊图标、圆形复制按钮、已复制勾、2 秒复位） |
 | SharedPreferences 主题偏好 | AsyncStorage（键名、三态循环顺序同 Flutter） |
 | Flutter 默认启动图标（遗留） | **换成 RN 原子图标**（`scripts/make-icons.py` 生成，纸色 + 墨蓝） |
 
 ## 测试与验证
 
-- 单测：`pnpm test` → 12 项通过（内容包/分页/搜索筛选、SSE 解析、流式 UTF-8、相对时间、异常文案）。
+- 单测：`pnpm test` → 16 项通过（内容包/分页/搜索筛选、SSE 解析、流式 UTF-8、相对时间、异常文案；
+  以及代码高亮的语言别名、TypeScript / bash 分词、浅深色 token 映射）。
 - Web 预览走查：首页 / 文章 / 搜索筛选 / 分页 / 详情 / 评论登录提示 / 项目 / 关于 / 我的 / 深浅色 / AI 真实流式回答，
   截图在 `docs/`，清单与日期见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+- AI 代码块对齐 Flutter（2026-12-20 14:15 复验）：真实让 AI 输出 TypeScript 函数，浅 / 深色主题下都有
+  `typescript` 语言胶囊（终端图标）、圆形复制按钮、`val_highlight` 语法颜色；点复制按钮 aria-label 变「已复制」，
+  2 秒后复位（`preview-ai-highlight.png`、`preview-ai-highlight-light.png`、`preview-ai-copied.png`）。
 - Android release 构建、APK 字节/签名/权限与模拟器冒烟结果同样记录在 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
 
 ## 已知限制

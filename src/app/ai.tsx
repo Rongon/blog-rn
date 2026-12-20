@@ -61,7 +61,13 @@ function UserBubble({ content }: { content: string }) {
   );
 }
 
-function AssistantBubble({ content }: { content: string }) {
+function AssistantBubble({
+  content,
+  streaming = false,
+}: {
+  content: string;
+  streaming?: boolean;
+}) {
   const { colors } = useBlogTheme();
   return (
     <View
@@ -82,13 +88,19 @@ function AssistantBubble({ content }: { content: string }) {
           ···
         </Text>
       ) : (
-        <MarkdownContent content={content} />
+        <MarkdownContent content={content} streaming={streaming} />
       )}
     </View>
   );
 }
 
-function MessageRow({ message }: { message: AiChatMessage }) {
+function MessageRow({
+  message,
+  streaming = false,
+}: {
+  message: AiChatMessage;
+  streaming?: boolean;
+}) {
   const { colors } = useBlogTheme();
   const isUser = message.role === 'user';
   return (
@@ -112,7 +124,7 @@ function MessageRow({ message }: { message: AiChatMessage }) {
       {isUser ? (
         <UserBubble content={message.content} />
       ) : (
-        <AssistantBubble content={message.content} />
+        <AssistantBubble content={message.content} streaming={streaming} />
       )}
     </View>
   );
@@ -278,7 +290,14 @@ export default function AiChatScreen() {
                       ? styles.itemSeparated
                       : undefined
                   }>
-                  <MessageRow message={message} />
+                  <MessageRow
+                    message={message}
+                    streaming={
+                      streaming &&
+                      message.role === 'assistant' &&
+                      index === messages.length - 1
+                    }
+                  />
                 </View>
               ))}
               {error !== null ? (
